@@ -1,0 +1,156 @@
+{
+  "catalog_version": "1.0",
+  "note": "Descriptions and learning actions are general educational guidance, not sourced occupational data. The interest_area field is a catalog grouping used for browsing filters, not a model output.",
+  "careers": {
+    "Software Engineer": {
+      "description": "Designs, builds and tests software applications and systems.",
+      "core_skills": [
+        "programming_skill",
+        "analytical_skill",
+        "attention_to_detail"
+      ],
+      "learning_actions": [
+        "Build a small command-line or web project and publish the code.",
+        "Practice problem-solving exercises in a language such as Python.",
+        "Learn version control by contributing to a team repository."
+      ],
+      "interest_area": "Technology",
+      "icon": "code"
+    },
+    "Data Analyst": {
+      "description": "Collects, cleans and summarizes data to answer practical questions for an organization.",
+      "core_skills": [
+        "analytical_skill",
+        "attention_to_detail",
+        "business_skill"
+      ],
+      "learning_actions": [
+        "Clean and chart a public dataset using spreadsheets or Pandas.",
+        "Write a one-page summary of insights for a non-technical reader.",
+        "Learn basic SQL queries on a sample database."
+      ],
+      "interest_area": "Business",
+      "icon": "bar_chart"
+    },
+    "Data Scientist": {
+      "description": "Uses statistics and machine learning to find patterns and build predictive models from data.",
+      "core_skills": [
+        "math_score",
+        "analytical_skill",
+        "programming_skill"
+      ],
+      "learning_actions": [
+        "Complete a small end-to-end machine learning project.",
+        "Review introductory probability and statistics.",
+        "Practice data manipulation with Python notebooks."
+      ],
+      "interest_area": "Technology",
+      "icon": "query_stats"
+    },
+    "Cybersecurity Analyst": {
+      "description": "Helps protect systems and data by monitoring for threats and strengthening defenses.",
+      "core_skills": [
+        "analytical_skill",
+        "programming_skill",
+        "attention_to_detail"
+      ],
+      "learning_actions": [
+        "Study networking and operating-system fundamentals.",
+        "Practice in legal, beginner-friendly capture-the-flag exercises.",
+        "Learn secure coding basics and common vulnerability types."
+      ],
+      "interest_area": "Technology",
+      "icon": "shield"
+    },
+    "UI/UX Designer": {
+      "description": "Designs usable, appealing digital interfaces based on user needs.",
+      "core_skills": [
+        "creativity_skill",
+        "communication_skill",
+        "teamwork_skill"
+      ],
+      "learning_actions": [
+        "Sketch and prototype a simple app screen and ask peers for feedback.",
+        "Study basic layout, color and accessibility principles.",
+        "Redesign a confusing everyday website as a practice case."
+      ],
+      "interest_area": "Creative Arts",
+      "icon": "design_services"
+    },
+    "Business Analyst": {
+      "description": "Connects business needs with practical solutions by analyzing processes and requirements.",
+      "core_skills": [
+        "business_skill",
+        "analytical_skill",
+        "communication_skill"
+      ],
+      "learning_actions": [
+        "Map a simple process, such as club registration, as a flowchart.",
+        "Practice writing clear requirements and user stories.",
+        "Learn basic spreadsheet modelling."
+      ],
+      "interest_area": "Business",
+      "icon": "business_center"
+    },
+    "Digital Marketing Specialist": {
+      "description": "Plans and measures online campaigns that communicate with audiences.",
+      "core_skills": [
+        "creativity_skill",
+        "communication_skill",
+        "business_skill"
+      ],
+      "learning_actions": [
+        "Plan a small social-media campaign for a student club.",
+        "Practice writing short, clear promotional copy.",
+        "Learn to read basic campaign metrics."
+      ],
+      "interest_area": "Business",
+      "icon": "campaign"
+    },
+    "Project Coordinator": {
+      "description": "Organizes people, schedules and tasks so that projects are delivered on time.",
+      "core_skills": [
+        "leadership_skill",
+        "teamwork_skill",
+        "communication_skill"
+      ],
+      "learning_actions": [
+        "Organize a small event or group assignment with a task plan.",
+        "Practice running short, focused meetings with notes.",
+        "Learn a simple task-board tool."
+      ],
+      "interest_area": "Business",
+      "icon": "event_note"
+    },
+    "Healthcare Administrator": {
+      "description": "Supports the operation of healthcare services through scheduling, records and coordination.",
+      "core_skills": [
+        "communication_skill",
+        "attention_to_detail",
+        "business_skill"
+      ],
+      "learning_actions": [
+        "Learn how clinics organize appointments and records.",
+        "Practice careful, accurate documentation tasks.",
+        "Volunteer in a service role to experience patient-facing coordination."
+      ],
+      "interest_area": "Healthcare",
+      "icon": "local_hospital"
+    },
+    "Mechanical Engineer": {
+      "description": "Designs and improves mechanical systems, machines and products.",
+      "core_skills": [
+        "science_score",
+        "math_score",
+        "analytical_skill"
+      ],
+      "learning_actions": [
+        "Review physics and applied mathematics fundamentals.",
+        "Build a simple mechanism or model and document the design.",
+        "Learn introductory CAD drawing."
+      ],
+      "interest_area": "Engineering",
+      "icon": "settings"
+    }
+  }
+}

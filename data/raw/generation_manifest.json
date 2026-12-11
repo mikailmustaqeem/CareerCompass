@@ -1,0 +1,30 @@
+{
+  "data_source": "synthetic",
+  "generator_version": "1.0",
+  "seed": 42,
+  "generated_at": "2026-12-11T22:11:31+00:00",
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "rows": 3000,
+  "candidates_drawn": 4000,
+  "class_counts": {
+    "Business Analyst": 300,
+    "Cybersecurity Analyst": 300,
+    "Data Analyst": 300,
+    "Data Scientist": 300,
+    "Digital Marketing Specialist": 300,
+    "Healthcare Administrator": 300,
+    "Mechanical Engineer": 300,
+    "Project Coordinator": 300,
+    "Software Engineer": 300,
+    "UI/UX Designer": 300
+  },
+  "class_balance_note": "Rows were accepted per class until each class reached the same count, so class prevalence is artificial.",
+  "missing_cells": 485,
+  "missing_rate": 0.010777777777777778,
+  "sha256": {
+    "students_csv": "55b2d60af28366d42ee57f6d93c56b8248ffa680527319a3e220d1732702d37d",
+    "schema_json": "408a6f10cb498261cb3b489219c1e154185669d358a0615be258877f6249f87e",
+    "generator_json": "1214c07410d9e6c0d5089179bf70d89623f19c5e7cee58c5778617805fe39c88"
+  }
+}

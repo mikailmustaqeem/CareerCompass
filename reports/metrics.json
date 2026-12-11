@@ -1,0 +1,703 @@
+{
+  "run_id": "run-20261211T221403Z",
+  "trained_at": "2026-12-11T22:14:09+00:00",
+  "seed": 42,
+  "dataset_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "generation_manifest": {
+      "data_source": "synthetic",
+      "generator_version": "1.0",
+      "seed": 42,
+      "generated_at": "2026-12-11T22:11:31+00:00",
+      "python": "3.11.15",
+      "numpy": "2.4.6",
+      "rows": 3000,
+      "candidates_drawn": 4000,
+      "class_counts": {
+        "Business Analyst": 300,
+        "Cybersecurity Analyst": 300,
+        "Data Analyst": 300,
+        "Data Scientist": 300,
+        "Digital Marketing Specialist": 300,
+        "Healthcare Administrator": 300,
+        "Mechanical Engineer": 300,
+        "Project Coordinator": 300,
+        "Software Engineer": 300,
+        "UI/UX Designer": 300
+      },
+      "class_balance_note": "Rows were accepted per class until each class reached the same count, so class prevalence is artificial.",
+      "missing_cells": 485,
+      "missing_rate": 0.010777777777777778,
+      "sha256": {
+        "students_csv": "55b2d60af28366d42ee57f6d93c56b8248ffa680527319a3e220d1732702d37d",
+        "schema_json": "408a6f10cb498261cb3b489219c1e154185669d358a0615be258877f6249f87e",
+        "generator_json": "1214c07410d9e6c0d5089179bf70d89623f19c5e7cee58c5778617805fe39c88"
+      }
+    }
+  },
+  "dataset_sha256": "55b2d60af28366d42ee57f6d93c56b8248ffa680527319a3e220d1732702d37d",
+  "selection_metric": "cv_f1_macro (mean over 5 stratified folds, training partition only)",
+  "selection_rule": "Random Forest had the highest mean CV macro-F1 (no tie within 0.005).",
+  "winner": "Random Forest",
+  "split": {
+    "test_fraction": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_size": 2400,
+    "test_size": 600,
+    "train_class_counts": {
+      "Business Analyst": 240,
+      "Cybersecurity Analyst": 240,
+      "Data Analyst": 240,
+      "Data Scientist": 240,
+      "Digital Marketing Specialist": 240,
+      "Healthcare Administrator": 240,
+      "Mechanical Engineer": 240,
+      "Project Coordinator": 240,
+      "Software Engineer": 240,
+      "UI/UX Designer": 240
+    },
+    "test_class_counts": {
+      "Business Analyst": 60,
+      "Cybersecurity Analyst": 60,
+      "Data Analyst": 60,
+      "Data Scientist": 60,
+      "Digital Marketing Specialist": 60,
+      "Healthcare Administrator": 60,
+      "Mechanical Engineer": 60,
+      "Project Coordinator": 60,
+      "Software Engineer": 60,
+      "UI/UX Designer": 60
+    },
+    "train_test_profile_hashes_disjoint": true,
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True)"
+  },
+  "cleaning_audit": {
+    "rows_input": 3000,
+    "missing_cells_by_column": {
+      "math_score": 33,
+      "science_score": 46,
+      "english_score": 40,
+      "programming_skill": 32,
+      "analytical_skill": 24,
+      "communication_skill": 27,
+      "creativity_skill": 34,
+      "leadership_skill": 30,
+      "teamwork_skill": 22,
+      "attention_to_detail": 38,
+      "business_skill": 35,
+      "interest_area": 31,
+      "preferred_activity": 27,
+      "work_style": 34,
+      "work_environment": 32
+    },
+    "missing_cells_total": 485,
+    "missing_cell_rate": 0.010777777777777778,
+    "exact_duplicates_removed": 0,
+    "conflicting_profiles": 0,
+    "conflicting_rows_removed": 0,
+    "rows_clean": 3000,
+    "class_counts": {
+      "Software Engineer": 300,
+      "Data Analyst": 300,
+      "Data Scientist": 300,
+      "Cybersecurity Analyst": 300,
+      "UI/UX Designer": 300,
+      "Business Analyst": 300,
+      "Digital Marketing Specialist": 300,
+      "Project Coordinator": 300,
+      "Healthcare Administrator": 300,
+      "Mechanical Engineer": 300
+    }
+  },
+  "cv": {
+    "Decision Tree": {
+      "cv_f1_macro_mean": 0.25980637372796545,
+      "cv_f1_macro_std": 0.019489068965396813,
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      }
+    },
+    "Random Forest": {
+      "cv_f1_macro_mean": 0.3593360577815961,
+      "cv_f1_macro_std": 0.016533821682095676,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 3
+      }
+    },
+    "KNN": {
+      "cv_f1_macro_mean": 0.30855189026892793,
+      "cv_f1_macro_std": 0.0162373533348183,
+      "best_params": {
+        "n_neighbors": 21,
+        "weights": "distance"
+      }
+    },
+    "Dummy baseline": {
+      "cv_f1_macro_mean": 0.01818181818181818,
+      "cv_f1_macro_std": 0.0,
+      "best_params": {}
+    }
+  },
+  "holdout": {
+    "Decision Tree": {
+      "accuracy": 0.25833333333333336,
+      "precision_macro": 0.21110073402344814,
+      "recall_macro": 0.2583333333333333,
+      "f1_macro": 0.21121858321501924,
+      "precision_weighted": 0.21110073402344817,
+      "recall_weighted": 0.25833333333333336,
+      "f1_weighted": 0.21121858321501927,
+      "top3_accuracy": 0.5283333333333333,
+      "per_class": {
+        "Business Analyst": {
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1": 0.13333333333333333,
+          "support": 60
+        },
+        "Cybersecurity Analyst": {
+          "precision": 0.18181818181818182,
+          "recall": 0.1,
+          "f1": 0.12903225806451613,
+          "support": 60
+        },
+        "Data Analyst": {
+          "precision": 0.2765957446808511,
+          "recall": 0.43333333333333335,
+          "f1": 0.33766233766233766,
+          "support": 60
+        },
+        "Data Scientist": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Digital Marketing Specialist": {
+          "precision": 0.23529411764705882,
+          "recall": 0.06666666666666667,
+          "f1": 0.1038961038961039,
+          "support": 60
+        },
+        "Healthcare Administrator": {
+          "precision": 0.29069767441860467,
+          "recall": 0.4166666666666667,
+          "f1": 0.3424657534246575,
+          "support": 60
+        },
+        "Mechanical Engineer": {
+          "precision": 0.3372093023255814,
+          "recall": 0.48333333333333334,
+          "f1": 0.3972602739726027,
+          "support": 60
+        },
+        "Project Coordinator": {
+          "precision": 0.1111111111111111,
+          "recall": 0.016666666666666666,
+          "f1": 0.028985507246376812,
+          "support": 60
+        },
+        "Software Engineer": {
+          "precision": 0.1937984496124031,
+          "recall": 0.4166666666666667,
+          "f1": 0.26455026455026454,
+          "support": 60
+        },
+        "UI/UX Designer": {
+          "precision": 0.28448275862068967,
+          "recall": 0.55,
+          "f1": 0.375,
+          "support": 60
+        }
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.3516666666666667,
+      "precision_macro": 0.3544574140215121,
+      "recall_macro": 0.3516666666666667,
+      "f1_macro": 0.33782374698017786,
+      "precision_weighted": 0.3544574140215121,
+      "recall_weighted": 0.3516666666666667,
+      "f1_weighted": 0.33782374698017786,
+      "top3_accuracy": 0.7016666666666667,
+      "per_class": {
+        "Business Analyst": {
+          "precision": 0.2857142857142857,
+          "recall": 0.13333333333333333,
+          "f1": 0.18181818181818182,
+          "support": 60
+        },
+        "Cybersecurity Analyst": {
+          "precision": 0.3230769230769231,
+          "recall": 0.35,
+          "f1": 0.336,
+          "support": 60
+        },
+        "Data Analyst": {
+          "precision": 0.4225352112676056,
+          "recall": 0.5,
+          "f1": 0.4580152671755725,
+          "support": 60
+        },
+        "Data Scientist": {
+          "precision": 0.3050847457627119,
+          "recall": 0.3,
+          "f1": 0.3025210084033613,
+          "support": 60
+        },
+        "Digital Marketing Specialist": {
+          "precision": 0.2702702702702703,
+          "recall": 0.16666666666666666,
+          "f1": 0.20618556701030927,
+          "support": 60
+        },
+        "Healthcare Administrator": {
+          "precision": 0.3229166666666667,
+          "recall": 0.5166666666666667,
+          "f1": 0.3974358974358974,
+          "support": 60
+        },
+        "Mechanical Engineer": {
+          "precision": 0.38271604938271603,
+          "recall": 0.5166666666666667,
+          "f1": 0.4397163120567376,
+          "support": 60
+        },
+        "Project Coordinator": {
+          "precision": 0.5384615384615384,
+          "recall": 0.23333333333333334,
+          "f1": 0.32558139534883723,
+          "support": 60
+        },
+        "Software Engineer": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2833333333333333,
+          "f1": 0.3063063063063063,
+          "support": 60
+        },
+        "UI/UX Designer": {
+          "precision": 0.36046511627906974,
+          "recall": 0.5166666666666667,
+          "f1": 0.4246575342465753,
+          "support": 60
+        }
+      }
+    },
+    "KNN": {
+      "accuracy": 0.30666666666666664,
+      "precision_macro": 0.3129793235921742,
+      "recall_macro": 0.30666666666666664,
+      "f1_macro": 0.30631833451123996,
+      "precision_weighted": 0.3129793235921742,
+      "recall_weighted": 0.30666666666666664,
+      "f1_weighted": 0.30631833451124,
+      "top3_accuracy": 0.6133333333333333,
+      "per_class": {
+        "Business Analyst": {
+          "precision": 0.36666666666666664,
+          "recall": 0.36666666666666664,
+          "f1": 0.36666666666666664,
+          "support": 60
+        },
+        "Cybersecurity Analyst": {
+          "precision": 0.31666666666666665,
+          "recall": 0.31666666666666665,
+          "f1": 0.31666666666666665,
+          "support": 60
+        },
+        "Data Analyst": {
+          "precision": 0.3283582089552239,
+          "recall": 0.36666666666666664,
+          "f1": 0.3464566929133858,
+          "support": 60
+        },
+        "Data Scientist": {
+          "precision": 0.2962962962962963,
+          "recall": 0.26666666666666666,
+          "f1": 0.2807017543859649,
+          "support": 60
+        },
+        "Digital Marketing Specialist": {
+          "precision": 0.2727272727272727,
+          "recall": 0.2,
+          "f1": 0.23076923076923078,
+          "support": 60
+        },
+        "Healthcare Administrator": {
+          "precision": 0.2361111111111111,
+          "recall": 0.2833333333333333,
+          "f1": 0.25757575757575757,
+          "support": 60
+        },
+        "Mechanical Engineer": {
+          "precision": 0.3,
+          "recall": 0.4,
+          "f1": 0.34285714285714286,
+          "support": 60
+        },
+        "Project Coordinator": {
+          "precision": 0.37735849056603776,
+          "recall": 0.3333333333333333,
+          "f1": 0.35398230088495575,
+          "support": 60
+        },
+        "Software Engineer": {
+          "precision": 0.22535211267605634,
+          "recall": 0.26666666666666666,
+          "f1": 0.24427480916030533,
+          "support": 60
+        },
+        "UI/UX Designer": {
+          "precision": 0.41025641025641024,
+          "recall": 0.26666666666666666,
+          "f1": 0.32323232323232326,
+          "support": 60
+        }
+      }
+    },
+    "Dummy baseline": {
+      "accuracy": 0.1,
+      "precision_macro": 0.01,
+      "recall_macro": 0.1,
+      "f1_macro": 0.01818181818181818,
+      "precision_weighted": 0.01,
+      "recall_weighted": 0.1,
+      "f1_weighted": 0.018181818181818184,
+      "top3_accuracy": 0.3,
+      "per_class": {
+        "Business Analyst": {
+          "precision": 0.1,
+          "recall": 1.0,
+          "f1": 0.18181818181818182,
+          "support": 60
+        },
+        "Cybersecurity Analyst": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Data Analyst": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Data Scientist": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Digital Marketing Specialist": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Healthcare Administrator": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Mechanical Engineer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Project Coordinator": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "Software Engineer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        "UI/UX Designer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 60
+        }
+      }
+    }
+  },
+  "holdout_best_model_by_macro_f1": "Random Forest",
+  "confusion_matrix": {
+    "labels": [
+      "Business Analyst",
+      "Cybersecurity Analyst",
+      "Data Analyst",
+      "Data Scientist",
+      "Digital Marketing Specialist",
+      "Healthcare Administrator",
+      "Mechanical Engineer",
+      "Project Coordinator",
+      "Software Engineer",
+      "UI/UX Designer"
+    ],
+    "raw": [
+      [
+        8,
+        2,
+        9,
+        7,
+        8,
+        9,
+        6,
+        1,
+        3,
+        7
+      ],
+      [
+        1,
+        21,
+        7,
+        7,
+        0,
+        4,
+        4,
+        0,
+        14,
+        2
+      ],
+      [
+        3,
+        1,
+        30,
+        3,
+        3,
+        4,
+        7,
+        1,
+        2,
+        6
+      ],
+      [
+        2,
+        10,
+        6,
+        18,
+        0,
+        9,
+        3,
+        1,
+        6,
+        5
+      ],
+      [
+        6,
+        1,
+        3,
+        2,
+        10,
+        11,
+        12,
+        4,
+        3,
+        8
+      ],
+      [
+        0,
+        7,
+        1,
+        4,
+        6,
+        31,
+        7,
+        1,
+        1,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        1,
+        1,
+        9,
+        31,
+        0,
+        1,
+        8
+      ],
+      [
+        2,
+        2,
+        8,
+        4,
+        3,
+        9,
+        5,
+        14,
+        2,
+        11
+      ],
+      [
+        2,
+        14,
+        1,
+        10,
+        1,
+        5,
+        2,
+        2,
+        17,
+        6
+      ],
+      [
+        1,
+        4,
+        3,
+        3,
+        5,
+        5,
+        4,
+        2,
+        2,
+        31
+      ]
+    ],
+    "row_normalized": [
+      [
+        0.13333333333333333,
+        0.03333333333333333,
+        0.15,
+        0.11666666666666667,
+        0.13333333333333333,
+        0.15,
+        0.1,
+        0.016666666666666666,
+        0.05,
+        0.11666666666666667
+      ],
+      [
+        0.016666666666666666,
+        0.35,
+        0.11666666666666667,
+        0.11666666666666667,
+        0.0,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.0,
+        0.23333333333333334,
+        0.03333333333333333
+      ],
+      [
+        0.05,
+        0.016666666666666666,
+        0.5,
+        0.05,
+        0.05,
+        0.06666666666666667,
+        0.11666666666666667,
+        0.016666666666666666,
+        0.03333333333333333,
+        0.1
+      ],
+      [
+        0.03333333333333333,
+        0.16666666666666666,
+        0.1,
+        0.3,
+        0.0,
+        0.15,
+        0.05,
+        0.016666666666666666,
+        0.1,
+        0.08333333333333333
+      ],
+      [
+        0.1,
+        0.016666666666666666,
+        0.05,
+        0.03333333333333333,
+        0.16666666666666666,
+        0.18333333333333332,
+        0.2,
+        0.06666666666666667,
+        0.05,
+        0.13333333333333333
+      ],
+      [
+        0.0,
+        0.11666666666666667,
+        0.016666666666666666,
+        0.06666666666666667,
+        0.1,
+        0.5166666666666667,
+        0.11666666666666667,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.03333333333333333
+      ],
+      [
+        0.05,
+        0.05,
+        0.05,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.15,
+        0.5166666666666667,
+        0.0,
+        0.016666666666666666,
+        0.13333333333333333
+      ],
+      [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.13333333333333333,
+        0.06666666666666667,
+        0.05,
+        0.15,
+        0.08333333333333333,
+        0.23333333333333334,
+        0.03333333333333333,
+        0.18333333333333332
+      ],
+      [
+        0.03333333333333333,
+        0.23333333333333334,
+        0.016666666666666666,
+        0.16666666666666666,
+        0.016666666666666666,
+        0.08333333333333333,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.2833333333333333,
+        0.1
+      ],
+      [
+        0.016666666666666666,
+        0.06666666666666667,
+        0.05,
+        0.05,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.06666666666666667,
+        0.03333333333333333,
+        0.03333333333333333,
+        0.5166666666666667
+      ]
+    ]
+  },
+  "notes": [
+    "CV std is the spread of fold scores, not a confidence interval.",
+    "Holdout comparison across models is descriptive; the winner was chosen by CV only.",
+    "Model scores from predict_proba are uncalibrated and are not probabilities of career success."
+  ],
+  "limitations": [
+    "Synthetic demonstration data: the model learned manually chosen scoring assumptions, not validated career suitability.",
+    "Single-label classification of ten career categories; no external validation, user study or fairness study."
+  ]
+}

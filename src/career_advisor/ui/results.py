@@ -1,0 +1,106 @@
+"""Your suggestions page."""
+from __future__ import annotations
+
+import json
+
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+from .. import schema as S
+from . import components as UI
+from . import nav
+
+SIMILAR_GAP = 0.10
+LABELS = ["First suggestion", "Another field to explore", "Another field to explore"]
+
+
+def _explore(career: str) -> None:
+    st.session_state["ca_selected_career"] = career
+    nav.go("explore")
+
+
+def _summary(res: dict) -> None:
+    p = res["input_profile"]
+    skills = sorted(S.skill_columns(), key=lambda f: (-p[f], f))
+    top = [f"{UI.display_label(f)} ({p[f]})" for f in skills if p[f] >= 4][:3]
+    with st.container(border=True):
+        st.subheader("Your submitted profile")
+        st.write(f"**Interest area:** {p['interest_area']} · **Preferred activity:** {p['preferred_activity']}")
+        st.write("**Highest self-ratings:** " + (", ".join(top) if top else "none rated 4 or above"))
+        st.caption("Summaries use what you entered. They are not measured talents.")
+
+
+def _card(rec: dict, label: str, featured: bool, key: str) -> None:
+    with st.container(border=True):
+        st.html(f'<span class="cc-rank">#{rec["rank"]} · {label}</span>')
+        st.subheader(rec["career"])
+        st.write(rec["description"])
+        UI.chips([UI.ui_text(s) for s in rec["core_skills"][:3]])
+        st.progress(rec["model_score"], text=f"Model score {rec['model_score'] * 100:.1f}%")
+        if featured:
+            for a in rec["learning_actions"][:2]:
+                st.write(f"- {a}")
+        with st.expander("Profile-based learning ideas"):
+            if rec["strengths_matched"]:
+                st.write("Core skills you rated 4 or higher: " + ", ".join(UI.ui_text(s) for s in rec["strengths_matched"]) + ".")
+            if rec["skills_to_develop"]:
+                st.write("Skills you could build further:")
+                for g in rec["skills_to_develop"]:
+                    st.write(f"- {UI.ui_text(g['label'])} (your value: {g['your_value']:g})")
+            else:
+                st.write("No core skill below level 4.")
+            st.caption("These ideas compare your answers with catalog guidance. They are not an explanation of how the model decided.")
+        st.button("Explore this career", key=key, on_click=_explore, args=(rec["career"],), icon=":material/arrow_forward:")
+
+
+def _all_scores(res: dict) -> None:
+    df = pd.DataFrame({"Career": list(res["all_scores"]), "Model score (%)": [v * 100 for v in res["all_scores"].values()]})
+    chart = alt.Chart(df).mark_bar(color="#C2570C").encode(
+        x=alt.X("Model score (%):Q", scale=alt.Scale(domain=[0, 100]), axis=alt.Axis(format="d", title="Model score (%)")),
+        y=alt.Y("Career:N", sort=None, axis=alt.Axis(labelLimit=260, title=None)), tooltip=["Career", alt.Tooltip("Model score (%)", format=".1f")])
+    st.altair_chart(chart, width="stretch")
+    df.insert(0, "Rank", range(1, len(df) + 1))
+    st.dataframe(df, hide_index=True, width="stretch")
+
+
+def render() -> None:
+    bundle, error = nav.get_bundle()
+    res = st.session_state.get("ca_result")
+    if res is None:
+        UI.header(None, "Your shortlist starts with your profile")
+        st.write("Answer a few questions about your subjects, skills and interests, and we’ll suggest three career fields to explore.")
+        UI.status_notice(bundle)
+        st.button("Start assessment", type="primary", on_click=nav.go, args=("assessment",))
+        return
+    UI.header(None, "Your career exploration shortlist", "Three fields to investigate based on your submitted profile.")
+    st.info(f"Educational demo · {'Synthetic demo data' if res['dataset_source'] == 'synthetic' else 'Real dataset · see source'}"
+            f" · Model {res['model_name']}, run {res['run_id']}", icon=":material/school:")
+    if not nav.draft_matches_result():
+        st.warning("Profile changed — update suggestions. The shortlist below still reflects your last submitted profile.", icon=":material/sync_problem:")
+    c1, c2, _ = st.columns([1, 1.2, 3])
+    c1.button("Edit profile", on_click=nav.go, args=("assessment",), icon=":material/edit:")
+    try:
+        payload = json.dumps(res, indent=2, ensure_ascii=False).encode("utf-8")
+        c2.download_button("Download results", payload, file_name="career_suggestions.json", mime="application/json", icon=":material/download:")
+    except (TypeError, ValueError):
+        c2.error("The download could not be prepared. Please try again.")
+    _summary(res)
+    recs = res["recommendations"]
+    if recs[0]["model_score"] - recs[1]["model_score"] < SIMILAR_GAP:
+        st.info("Several fields have similar scores. Explore more than one option.")
+    st.caption("Model scores rank categories in the training data. They are not probabilities of career success, and they need not add up to 100%.")
+    _card(recs[0], LABELS[0], True, "explore_1")
+    cols = st.columns(2)
+    for col, rec, lab, k in zip(cols, recs[1:], LABELS[1:], ("explore_2", "explore_3")):
+        with col:
+            _card(rec, lab, False, k)
+    st.header("What you could try next")
+    for r in recs:
+        st.write(f"- **{r['career']}:** {r['learning_actions'][0]}")
+    st.header("How to read these suggestions")
+    st.write("The classifier scores all ten catalog fields and we show the three highest. The catalog is limited, so a field you like may be missing. "
+             "Use the shortlist as a starting point for exploration, not a decision.")
+    with st.expander("View all model scores"):
+        _all_scores(res)
+    st.caption(res["disclaimer"])

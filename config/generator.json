@@ -1,0 +1,21 @@
+{
+  "config_version": "1.0",
+  "noise_sigma": 0.12,
+  "interest_bonus": 0.15,
+  "activity_bonus": 0.10,
+  "rows_per_class": 300,
+  "max_attempts": 200000,
+  "missing_rate": 0.01,
+  "careers": {
+    "Software Engineer": {"weights": {"programming_skill": 0.45, "analytical_skill": 0.25, "math_score": 0.20, "attention_to_detail": 0.10}, "interest": "Technology", "activity": "Coding"},
+    "Data Analyst": {"weights": {"analytical_skill": 0.35, "math_score": 0.30, "attention_to_detail": 0.20, "business_skill": 0.15}, "interest": "Business", "activity": "Analyzing Data"},
+    "Data Scientist": {"weights": {"math_score": 0.30, "analytical_skill": 0.30, "programming_skill": 0.25, "science_score": 0.15}, "interest": "Technology", "activity": "Analyzing Data"},
+    "Cybersecurity Analyst": {"weights": {"analytical_skill": 0.30, "programming_skill": 0.30, "attention_to_detail": 0.30, "math_score": 0.10}, "interest": "Technology", "activity": "Building Systems"},
+    "UI/UX Designer": {"weights": {"creativity_skill": 0.45, "communication_skill": 0.25, "attention_to_detail": 0.15, "teamwork_skill": 0.15}, "interest": "Creative Arts", "activity": "Designing"},
+    "Business Analyst": {"weights": {"business_skill": 0.35, "analytical_skill": 0.25, "communication_skill": 0.25, "english_score": 0.15}, "interest": "Business", "activity": "Analyzing Data"},
+    "Digital Marketing Specialist": {"weights": {"creativity_skill": 0.30, "communication_skill": 0.30, "business_skill": 0.25, "english_score": 0.15}, "interest": "Business", "activity": "Designing"},
+    "Project Coordinator": {"weights": {"leadership_skill": 0.35, "teamwork_skill": 0.30, "communication_skill": 0.25, "attention_to_detail": 0.10}, "interest": "Business", "activity": "Organizing"},
+    "Healthcare Administrator": {"weights": {"communication_skill": 0.25, "attention_to_detail": 0.25, "business_skill": 0.25, "teamwork_skill": 0.15, "science_score": 0.10}, "interest": "Healthcare", "activity": "Helping People"},
+    "Mechanical Engineer": {"weights": {"science_score": 0.35, "math_score": 0.30, "analytical_skill": 0.20, "attention_to_detail": 0.15}, "interest": "Engineering", "activity": "Building Systems"}
+  }
+}

@@ -1,0 +1,17 @@
+"""App shell: pages, top navigation and routing (shared by app.py and the tests)."""
+import streamlit as st
+
+from . import about, assessment, explorer, home, nav, performance, results, theme
+from .components import topnav
+
+PAGE_DEFS = [("home", home.render, "Home"), ("assessment", assessment.render, "My assessment"), ("suggestions", results.render, "My results"),
+             ("explore", explorer.render, "Explore careers"), ("performance", performance.render, "Performance"), ("about", about.render, "About")]
+
+
+def run(start: str = "home") -> None:
+    theme.inject_css()
+    nav.init_state()
+    pages = {key: st.Page(fn, title=title, url_path=key, default=(key == start)) for key, fn, title in PAGE_DEFS}
+    nav.PAGES.update(pages)
+    topnav(pages, nav.NAV)
+    st.navigation(list(pages.values()), position="hidden").run()
