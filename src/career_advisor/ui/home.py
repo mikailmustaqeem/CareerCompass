@@ -11,7 +11,7 @@ CARDS = [("1. Tell us about you", "Enter subject scores, rate your skills and pi
 
 def render() -> None:
     bundle, _ = nav.get_bundle()
-    UI.hero("Find a direction that feels right.", "Start with your subjects, skills and interests.", ("Build my profile", "assessment"))
+    UI.hero("Find a direction that feels right.", "Start with your subjects, skills and interests.", ("Build my profile", "assessment"), tall=True)
     with st.container(key="card"):
         st.header("How Career Compass works")
         cols = st.columns(3)

@@ -8,7 +8,7 @@ import streamlit as st
 from . import components as UI
 from . import nav
 
-ORDER = ["Decision Tree", "Random Forest", "KNN", "Dummy baseline"]
+ORDER = ["Decision Tree", "Random Forest", "KNN", "Logistic Regression", "Dummy baseline"]
 
 
 def _fmt(v, pct: bool = True) -> str:

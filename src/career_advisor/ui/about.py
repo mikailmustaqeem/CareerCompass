@@ -67,10 +67,11 @@ def render() -> None:
     _dataset(bundle)
 
     st.header("Models and evaluation")
-    cols = st.columns(3)
+    cols = st.columns(4)
     for col, (n, t) in zip(cols, [("Decision Tree", "Learns branching rules from the training examples."),
                                   ("Random Forest", "Combines multiple decision trees to produce predictions."),
-                                  ("KNN", "Uses nearby examples in the transformed feature space.")]):
+                                  ("KNN", "Uses nearby examples in the transformed feature space."),
+                                  ("Logistic Regression", "Weighs each input with a learned coefficient to score every career.")]):
         with col, st.container(border=True):
             st.subheader(n)
             st.write(t)

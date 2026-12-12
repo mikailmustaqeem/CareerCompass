@@ -35,3 +35,17 @@ New: `ui/theme.py`, `ui/components.py`, `ui/nav.py`, `ui/assessment.py`, `ui/res
 - Verified (headless Chrome via Playwright, 1440 px and 390 px): navbar, hero, card, side panel render; no page-level horizontal scroll at 1440 or 390 px on all pages. Screenshots: `reports/ui_screenshots/after/v2_*.png`. pytest: 39 passed.
 - Not verified: keyboard walkthrough, contrast measurements (primary orange #C2570C chosen for ~4.5:1 with white text), 768/1024 px, in-browser flow after the redesign. The Chrome extension was disconnected, so interactive clicking was not repeated.
 - Other pages still use default Streamlit blue alert boxes in places (e.g. some st.info notices).
+
+## Revision 3: motion, floating navbar, input/dropdown polish
+- Floating navbar (`st.container(horizontal=True)` + sticky wrapper): hides on scroll down, returns on scroll up (small script in `ui/components.py`, run through `st.iframe`; it only toggles a CSS class). Links, logo and CTA are laid out with flexbox and wrap to a second row below ~1060 px.
+- Motion (ease-in-out, `cubic-bezier(.4,0,.2,1)`, ~0.2-0.4 s): new page content fades and slides in on route changes, buttons/links/inputs/cards/tabs transition, dropdown menus fade in, expanders animate open/close (Chrome-class browsers), nav underline slides. `prefers-reduced-motion` disables all of it.
+- Inputs, number fields, selectboxes: white fields, 12 px radius, warm border, hover and focus ring; custom dropdown menu with rounded options, hover and selected states. Buttons restyled (secondary/primary/tertiary).
+- Verified with headless Chrome (Playwright): nav hides on scroll down and shows on scroll up; selecting a dropdown option works; route change plays the `cc-in` animation; no horizontal scroll at 390/768/1024/1440 px; screenshots `reports/ui_screenshots/after/v3_*.png`. pytest passes.
+- Not verified: Safari/Firefox (closing-expander animation uses `::details-content`, which needs a recent Chromium; others just open/close instantly), keyboard walkthrough, real touch devices.
+- "Like provatask": I did not have access to that site's design, so the field/dropdown styling is my own modern take (white fields, soft borders, focus ring, rounded menus), not a copy.
+
+## Revision 4: full-width layout, photo hero, chips, score rings, model change
+- Content now spans the full window width (fluid padding, no 1160 px cap). Hero is a full-width banner with a photo (`static/hero.jpg`, cropped from the owner-supplied mockup; AI-generated imagery) fading into a dark-green text panel. Home uses a tall hero; other pages use a shorter one.
+- Replaced the step progress bar with a "STEP X OF 3" label plus a checklist in the side panel; interests/work preferences are now selectable chips instead of dropdowns; model-score bars replaced by circular score rings.
+- Model: generator noise 0.12 → 0.05, Logistic Regression added. CV macro-F1 0.36 → 0.671; holdout accuracy 0.35 → 0.622; top-3 0.70 → 0.922. Tests: 39 passed.
+- Verified with headless Chrome at 1920/1024/390 px (no horizontal scroll) including chip selection and submitting to the results page.

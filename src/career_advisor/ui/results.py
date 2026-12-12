@@ -33,11 +33,14 @@ def _summary(res: dict) -> None:
 
 def _card(rec: dict, label: str, featured: bool, key: str) -> None:
     with st.container(border=True):
-        st.html(f'<span class="cc-rank">#{rec["rank"]} · {label}</span>')
-        st.subheader(rec["career"])
+        head, ring = st.columns([3, 1.2], vertical_alignment="center")
+        with head:
+            st.html(f'<span class="cc-rank">#{rec["rank"]} · {label}</span>')
+            st.subheader(rec["career"])
+        with ring:
+            UI.score_ring(rec["model_score"])
         st.write(rec["description"])
         UI.chips([UI.ui_text(s) for s in rec["core_skills"][:3]])
-        st.progress(rec["model_score"], text=f"Model score {rec['model_score'] * 100:.1f}%")
         if featured:
             for a in rec["learning_actions"][:2]:
                 st.write(f"- {a}")
@@ -74,8 +77,8 @@ def render() -> None:
         st.button("Start assessment", type="primary", on_click=nav.go, args=("assessment",))
         return
     UI.header(None, "Your career exploration shortlist", "Three fields to investigate based on your submitted profile.")
-    st.info(f"Educational demo · {'Synthetic demo data' if res['dataset_source'] == 'synthetic' else 'Real dataset · see source'}"
-            f" · Model {res['model_name']}, run {res['run_id']}", icon=":material/school:")
+    st.html(f'<div class="cc-notice">Educational demo · {"Synthetic demo data" if res["dataset_source"] == "synthetic" else "Real dataset · see source"}'
+            f' · Model {res["model_name"]}, run {res["run_id"]}</div>')
     if not nav.draft_matches_result():
         st.warning("Profile changed — update suggestions. The shortlist below still reflects your last submitted profile.", icon=":material/sync_problem:")
     c1, c2, _ = st.columns([1, 1.2, 3])

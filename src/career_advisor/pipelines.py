@@ -5,6 +5,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -14,7 +15,8 @@ from . import schema as S
 
 SEED = 42
 DECISION_TREE, RANDOM_FOREST, KNN, DUMMY = "Decision Tree", "Random Forest", "KNN", "Dummy baseline"
-CANDIDATES = [DECISION_TREE, RANDOM_FOREST, KNN]  # order = tie-break preference
+LOGREG = "Logistic Regression"
+CANDIDATES = [DECISION_TREE, RANDOM_FOREST, KNN, LOGREG]  # order = tie-break preference (simplest first)
 ALL_MODELS = CANDIDATES + [DUMMY]
 
 
@@ -45,6 +47,8 @@ def build_pipeline(model_name: str) -> Pipeline:
         clf, scale = RandomForestClassifier(n_estimators=150, random_state=SEED, n_jobs=1), False
     elif model_name == KNN:
         clf, scale = KNeighborsClassifier(metric="minkowski", p=2), True  # Euclidean
+    elif model_name == LOGREG:
+        clf, scale = LogisticRegression(max_iter=3000, random_state=SEED), True
     elif model_name == DUMMY:
         clf, scale = DummyClassifier(strategy="most_frequent"), False
     else:
@@ -57,6 +61,7 @@ def parameter_grid(model_name: str) -> dict:
         DECISION_TREE: {"clf__max_depth": [5, 10, None], "clf__min_samples_leaf": [2, 5]},
         RANDOM_FOREST: {"clf__max_depth": [10, None], "clf__min_samples_leaf": [1, 3]},
         KNN: {"clf__n_neighbors": [5, 11, 21], "clf__weights": ["uniform", "distance"]},
+        LOGREG: {"clf__C": [0.3, 1, 3, 10]},
         DUMMY: {},
     }
     if model_name not in grids:
@@ -77,7 +82,7 @@ def select_winner(cv_means: dict[str, float], tolerance: float = 0.005) -> tuple
     tied = [m for m in CANDIDATES if m in contenders and best - contenders[m] <= tolerance]
     winner = tied[0]
     if len(tied) > 1:
-        rule = f"Tie-break applied: {', '.join(tied)} were within {tolerance} of the best CV macro-F1; chose {winner} by simplicity order (Decision Tree > Random Forest > KNN)."
+        rule = f"Tie-break applied: {', '.join(tied)} were within {tolerance} of the best CV macro-F1; chose {winner} by simplicity order (Decision Tree > Random Forest > KNN > Logistic Regression)."
     else:
         rule = f"{winner} had the highest mean CV macro-F1 (no tie within {tolerance})."
     return winner, rule

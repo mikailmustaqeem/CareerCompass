@@ -54,7 +54,7 @@ def test_end_to_end_artifacts(trained):
         assert metrics["holdout"][m]["top3_accuracy"] >= metrics["holdout"][m]["accuracy"] - 1e-12
     assert metrics["split"]["train_test_profile_hashes_disjoint"]
     comp = pd.read_csv(root / "reports" / "model_comparison.csv")
-    assert len(comp) == 4 and {"cv_f1_macro_mean", "test_accuracy"} <= set(comp.columns)
+    assert len(comp) == 5 and {"cv_f1_macro_mean", "test_accuracy"} <= set(comp.columns)
     assert (root / "reports" / "figures" / "confusion_matrix_raw.png").exists()
     preds = pd.read_csv(root / "reports" / "test_predictions.csv")
     assert len(preds) == metrics["split"]["test_size"]

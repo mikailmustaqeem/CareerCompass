@@ -2,7 +2,7 @@
 
 Version 1.0 • Implementation handoff for Claude Code • Streamlit application
 
-## 1. Scope and evidence
+## 1. Scope and Evidences
 
 The requested outcome is a polished, coherent student career exploration application with a complete redesign of navigation, assessment, results, career exploration, evaluation and About & Methodology. Preserve the existing Python prediction pipeline and its data contracts.
 

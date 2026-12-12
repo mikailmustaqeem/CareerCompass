@@ -1,47 +1,47 @@
 {
  "Programming-oriented": {
-  "run_id": "run-20261211T221403Z",
+  "run_id": "run-20261212T115329Z",
   "all_scores": {
-   "Software Engineer": 0.3259083694083694,
-   "Cybersecurity Analyst": 0.26603222703222695,
-   "Data Scientist": 0.21848556998556995,
-   "Mechanical Engineer": 0.07960822510822513,
-   "Data Analyst": 0.048534391534391534,
-   "Business Analyst": 0.013849206349206347,
-   "Healthcare Administrator": 0.012666666666666668,
-   "UI/UX Designer": 0.012476190476190476,
-   "Project Coordinator": 0.011587301587301587,
-   "Digital Marketing Specialist": 0.010851851851851852
+   "Software Engineer": 0.9259324392149642,
+   "Cybersecurity Analyst": 0.05039138112679879,
+   "Data Scientist": 0.023184368801146313,
+   "Mechanical Engineer": 0.00036126813511945267,
+   "Data Analyst": 0.00012630200941129998,
+   "UI/UX Designer": 2.3372442021823614e-06,
+   "Healthcare Administrator": 1.0514403886948615e-06,
+   "Business Analyst": 4.3746383251486647e-07,
+   "Project Coordinator": 2.8999636931084943e-07,
+   "Digital Marketing Specialist": 1.245677672762072e-07
   }
  },
  "Creative communicator": {
-  "run_id": "run-20261211T221403Z",
+  "run_id": "run-20261212T115329Z",
   "all_scores": {
-   "UI/UX Designer": 0.5683731149025266,
-   "Digital Marketing Specialist": 0.18135415782474598,
-   "Project Coordinator": 0.05341991341991343,
-   "Business Analyst": 0.040040404040404036,
-   "Healthcare Administrator": 0.03546608946608947,
-   "Cybersecurity Analyst": 0.031835978835978836,
-   "Data Analyst": 0.030568542568542564,
-   "Data Scientist": 0.023021164021164022,
-   "Software Engineer": 0.018634920634920633,
-   "Mechanical Engineer": 0.017285714285714286
+   "UI/UX Designer": 0.9550192949065069,
+   "Digital Marketing Specialist": 0.044725451766804675,
+   "Business Analyst": 0.00011211303533438445,
+   "Project Coordinator": 9.408936337119316e-05,
+   "Healthcare Administrator": 4.521198068302975e-05,
+   "Data Analyst": 1.2766567755763606e-06,
+   "Mechanical Engineer": 9.586202823069005e-07,
+   "Data Scientist": 8.289378811975332e-07,
+   "Cybersecurity Analyst": 4.121364963175307e-07,
+   "Software Engineer": 3.625958644341997e-07
   }
  },
  "Organizer": {
-  "run_id": "run-20261211T221403Z",
+  "run_id": "run-20261212T115329Z",
   "all_scores": {
-   "Project Coordinator": 0.4015927805138332,
-   "Data Analyst": 0.1716029094362428,
-   "Digital Marketing Specialist": 0.1561816559009541,
-   "Business Analyst": 0.1000530077459902,
-   "Healthcare Administrator": 0.055052910052910055,
-   "UI/UX Designer": 0.037421757255090594,
-   "Cybersecurity Analyst": 0.02742151675485009,
-   "Data Scientist": 0.025400254066920733,
-   "Software Engineer": 0.017820827320827317,
-   "Mechanical Engineer": 0.0074523809523809525
+   "Project Coordinator": 0.9972343976481602,
+   "Business Analyst": 0.0008923027729405549,
+   "Digital Marketing Specialist": 0.0006985149234924831,
+   "Data Analyst": 0.0006464286495395215,
+   "Healthcare Administrator": 0.00048376571304591787,
+   "UI/UX Designer": 3.881358131344074e-05,
+   "Mechanical Engineer": 4.413970792581913e-06,
+   "Cybersecurity Analyst": 7.241152987942055e-07,
+   "Data Scientist": 4.4735468155673224e-07,
+   "Software Engineer": 1.9127073489399738e-07
   }
  }
 }

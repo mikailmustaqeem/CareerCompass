@@ -16,6 +16,6 @@ Environment: Python 3.11 (Homebrew), macOS; versions pinned in requirements*.txt
 | Fresh-environment install | PARTIAL | venv created and installed here; not repeated on a second machine |
 
 ## Deviations / notes
-- Scores are modest (best CV macro-F1 ≈ 0.36) because the specified noise (sigma 0.12) causes heavy class overlap. The generator was not tuned to improve results.
+- Update: the blueprint noise (sigma 0.12) gave best CV macro-F1 ≈ 0.36. At the owner's request the generator noise was lowered to 0.05 and Logistic Regression was added as a fourth candidate (the synthetic labels are an argmax of weighted linear scores). Result: CV macro-F1 0.671, holdout accuracy 0.622, top-3 0.922 (see MODEL_CARD.md). These gains reflect the easier synthetic task, not real-world validity.
 - `models/runs/` (all candidate models) is git-ignored; only `career_model.pkl` is the app artifact.
 - Report personal details and screenshots remain placeholders.

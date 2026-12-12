@@ -111,18 +111,8 @@ def _cancel_reset() -> None:
 
 
 # ----- rendering -----
-def _stepper(current: int) -> None:
-    items = []
-    for i, name in enumerate(STEPS, start=1):
-        state = "is-current" if i == current else "is-done" if i < current else ""
-        status = "current step" if i == current else "completed" if i < current else "not started"
-        aria = ' aria-current="step"' if i == current else ""
-        mark = "&#10003;" if i < current else str(i)
-        items.append(f'<li class="cc-step {state}"{aria}><span class="cc-step-n">{mark}</span>'
-                     f'<span class="cc-step-t">{name}</span><span class="cc-sr"> ({status})</span></li>')
-        if i < len(STEPS):
-            items.append('<li class="cc-line" aria-hidden="true"></li>')
-    st.html('<ol class="cc-steps" aria-label="Assessment progress">' + "".join(items) + "</ol>")
+def _step_label(current: int) -> None:
+    st.html(f'<p class="cc-eyebrow-step">STEP {current} OF {len(STEPS)} · {STEPS[current - 1].upper()}</p>')
 
 
 def _field_error(field: str) -> None:
@@ -196,11 +186,9 @@ def _step3(schema: dict, bundle) -> None:
         st.header("What kind of work interests you?")
         st.write("Choose what feels closest today; interests can change.")
         _error_summary()
-        cols = st.columns(2)
-        for i, f in enumerate(STEP_FIELDS[3]):
-            with cols[i % 2]:
-                st.selectbox(S.field_label(f), schema["categorical"][f]["values"], index=None, placeholder="Select…", key=wk(f))
-                _field_error(f)
+        for f in STEP_FIELDS[3]:
+            st.pills(S.field_label(f), schema["categorical"][f]["values"], selection_mode="single", key=wk(f))
+            _field_error(f)
         st.caption("Work style and work environment are collected for exploration and may have little influence in the demo model.")
         with st.expander("Review my profile"):
             draft = st.session_state["ca_draft"]
@@ -233,13 +221,16 @@ def _run_inference(bundle) -> None:
     nav.go("suggestions")
 
 
-def _side_panel(bundle) -> None:
+def _side_panel(bundle, step: int = 1) -> None:
     import html
     with st.container(key="sidepanel"):
         st.subheader("What happens next?")
         rows = [("tune", "Rate your skills with everyday examples."), ("heart", "Choose what you enjoy."), ("work", "Explore three career suggestions.")]
         st.html("".join(f'<div class="cc-next"><span class="cc-next-ico"><span class="cc-ico cc-ico-{i}" aria-hidden="true"></span></span><span>{t}</span></div>'
                         for i, t in rows))
+        items = "".join(f'<li class="{"is-current" if i == step else "is-done" if i < step else ""}"><span class="dot">{"&#10003;" if i < step else i}</span>{name}'
+                        f'<span class="cc-sr">{" (current step)" if i == step else ""}</span></li>' for i, name in enumerate(STEPS, start=1))
+        st.html(f'<ol class="cc-journey" aria-label="Your steps">{items}</ol>')
         st.html(f'<span class="cc-badge">Educational prototype · {html.escape(UI.provenance_label(bundle))}</span>')
 
 
@@ -257,7 +248,7 @@ def render() -> None:
         with left:
             if st.session_state["ca_result"] is not None and not nav.draft_matches_result():
                 st.warning("Profile changed — update suggestions to refresh your shortlist.", icon=":material/sync_problem:")
-            _stepper(step)
+            _step_label(step)
             if step == 1:
                 _step1(schema)
             elif step == 2:
@@ -265,7 +256,7 @@ def render() -> None:
             else:
                 _step3(schema, bundle)
         with right:
-            _side_panel(bundle)
+            _side_panel(bundle, step)
     if st.session_state["ca_submit_pending"]:
         _run_inference(bundle)
     UI.status_notice(bundle)
