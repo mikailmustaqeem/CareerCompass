@@ -4,8 +4,6 @@ from __future__ import annotations
 import html
 from datetime import date
 
-import altair as alt
-import pandas as pd
 import streamlit as st
 
 from .. import catalog as C
@@ -39,19 +37,25 @@ def _stat_row(draft: dict, res: dict | None) -> None:
     st.html(f'<div class="cc-stats">{cards}</div>')
 
 
+def _fmt(pct: float) -> str:
+    return "<1%" if 0 < pct < 1 else f"{pct:.0f}%"
+
+
 def _chart(res: dict | None) -> None:
     with st.container(border=True):
-        st.html('<p class="cc-panelhead">Model scores by career</p><p class="cc-panelsub">Uncalibrated scores for all ten fields. They are not probabilities of career success.</p>')
+        st.html('<p class="cc-panelhead">How the ten fields scored</p><p class="cc-panelsub">Ranked from highest to lowest model score for your submitted profile. '
+                'Scores are uncalibrated and are not probabilities of career success.</p>')
         if not res:
-            st.html('<div class="cc-empty">Your chart appears here after you submit the assessment.</div>')
+            st.html('<div class="cc-empty">Your ranking appears here after you submit the assessment.</div>')
             return
-        top = res["recommendations"][0]["career"]
-        df = pd.DataFrame({"Career": list(res["all_scores"]), "Score": [v * 100 for v in res["all_scores"].values()]})
-        df["Top"] = df["Career"] == top
-        chart = alt.Chart(df).mark_bar(cornerRadiusTopRight=6, cornerRadiusBottomRight=6, size=16).encode(
-            y=alt.Y("Career:N", sort=None, axis=alt.Axis(labelLimit=200, title=None)), x=alt.X("Score:Q", scale=alt.Scale(domain=[0, 100]), axis=alt.Axis(title="Model score (%)")),
-            color=alt.condition("datum.Top", alt.value("#5853F8"), alt.value("#E0DDFC")), tooltip=["Career", alt.Tooltip("Score", format=".1f")]).properties(height=300)
-        st.altair_chart(chart, width="stretch")
+        items = sorted(res["all_scores"].items(), key=lambda kv: -kv[1])
+        rows = "".join(
+            f'<tr class="{"top" if i == 1 else ""}"><td class="r">{i}</td><td class="c">{html.escape(name)}</td>'
+            f'<td class="b"><div class="track"><div class="fill" style="width:{max(v * 100, 0.8):.1f}%"></div></div></td><td class="v">{_fmt(v * 100)}</td></tr>'
+            for i, (name, v) in enumerate(items, 1))
+        st.html(f'<table class="cc-rank-table"><thead><tr><th>#</th><th>Career field</th><th>Model score</th><th></th></tr></thead><tbody>{rows}</tbody></table>')
+        if items[0][1] > 0.9:
+            st.html('<p class="cc-panelsub" style="margin-top:10px">The demo model is very decisive because it was trained on synthetic data, so one field often takes nearly all the score.</p>')
 
 
 def _coach(draft: dict, res: dict | None) -> None:

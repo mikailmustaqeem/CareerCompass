@@ -250,6 +250,22 @@ html,body,.stApp,.stApp *:not([data-testid="stIconMaterial"]):not([translate="no
 .st-key-careerhero{animation:cc-in .5s var(--cc-ease) both;}
 [class*="st-key-navactive_"] [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"],[data-testid="stSidebar"] [class*="st-key-navactive_"] [data-testid="stPageLink-NavLink"]:hover,[data-testid="stSidebar"] [class*="st-key-navactive_"] [data-testid="stPageLink-NavLink"]:focus,[data-testid="stSidebar"] [class*="st-key-navactive_"] [data-testid="stPageLink-NavLink"]:active{background:#5853F8 !important;transform:none;}
 [data-testid="stSidebar"] [class*="st-key-navactive_"] [data-testid="stPageLink-NavLink"]:hover *{color:#fff !important;}
+/* ranking table */
+.cc-rank-table{width:100%;border-collapse:separate;border-spacing:0 6px;}
+.cc-rank-table th{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;text-align:left;padding:0 10px 4px;}
+.cc-rank-table td{padding:10px;background:#fff;font-size:15px;color:#111827;transition:background-color .2s var(--cc-ease);}
+.cc-rank-table tr td:first-child{border-radius:10px 0 0 10px;}.cc-rank-table tr td:last-child{border-radius:0 10px 10px 0;}
+.cc-rank-table tbody tr:hover td{background:#F7F8FC;}
+.cc-rank-table td.r{width:34px;color:#6B7280;font-weight:600;}.cc-rank-table td.c{width:34%;font-weight:500;}
+.cc-rank-table td.v{width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;}
+.cc-rank-table .track{height:10px;background:#EEEDFE;border-radius:999px;overflow:hidden;}
+.cc-rank-table .fill{height:100%;background:#C7C5FF;border-radius:999px;transform-origin:left;animation:cc-grow .8s var(--cc-ease) both;}
+.cc-rank-table tr.top td{background:#EEEDFE;}.cc-rank-table tr.top .fill{background:#5853F8;}.cc-rank-table tr.top td.c,.cc-rank-table tr.top td.v{color:#3B34B8;font-weight:700;}
+@keyframes cc-grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+/* centred sidebar header + section titles */
+.cc-brand{justify-content:center !important;padding:0 0 18px !important;}
+.cc-side-cat{text-align:center;margin:22px 0 8px !important;position:relative;}
+.cc-side-cat::before,.cc-side-cat::after{content:"";position:absolute;top:50%;width:26%;height:1px;background:#E5E7EB;}.cc-side-cat::before{left:0}.cc-side-cat::after{right:0}
 </style>
 """
 
