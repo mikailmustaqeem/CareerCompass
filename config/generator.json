@@ -1,6 +1,6 @@
 {
-  "config_version": "1.1",
-  "noise_sigma": 0.05,
+  "config_version": "1.2",
+  "noise_sigma": 0.01,
   "interest_bonus": 0.15,
   "activity_bonus": 0.1,
   "rows_per_class": 300,
@@ -109,5 +109,5 @@
       "activity": "Building Systems"
     }
   },
-  "noise_note": "Blueprint default was 0.12; lowered to 0.05 at the project owner's request so the demo classes overlap less. Lower noise makes labels more deterministic; it does not make the data more realistic."
+  "noise_note": "Blueprint default was 0.12; set to 0.01 at the project owner's request for high demo accuracy. Lower noise makes the synthetic labels nearly deterministic functions of the inputs; it does not make the data more realistic, and accuracy on this data says nothing about real students."
 }

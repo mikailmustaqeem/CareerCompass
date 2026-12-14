@@ -2,7 +2,7 @@
   "data_source": "synthetic",
   "generator_version": "1.0",
   "seed": 42,
-  "generated_at": "2026-12-12T11:53:26+00:00",
+  "generated_at": "2026-12-12T23:09:54+00:00",
   "python": "3.11.15",
   "numpy": "2.4.6",
   "rows": 3000,
@@ -23,8 +23,8 @@
   "missing_cells": 421,
   "missing_rate": 0.009355555555555556,
   "sha256": {
-    "students_csv": "8fe365aee82af49435e8426e341eab3c713413ec1a5590dc6e88bc2e9271fdc0",
+    "students_csv": "9d044dcf1eb00cb0093d2b45110ca33baa7897cb42fc70ee007c7e74031083be",
     "schema_json": "408a6f10cb498261cb3b489219c1e154185669d358a0615be258877f6249f87e",
-    "generator_json": "19a590ae9cc8f315ed4abea2a20d005580a7af145b93167b71400097206d7fe8"
+    "generator_json": "1de9b21b657467a0377ead600307fc0f373f9dbac196c893d49ebc4927a66e6b"
   }
 }
