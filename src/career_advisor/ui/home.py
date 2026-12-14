@@ -91,7 +91,7 @@ def _recommended(res: dict | None) -> None:
             c1.html(f'<div class="cc-avatar">#{rec["rank"]}</div>')
             c2.markdown(f"**{name}**")
             c2.caption(cat[name]["description"])
-            c3.html(f'<span class="cc-chip2">Model score {rec["model_score"] * 100:.0f}%</span>')
+            c3.html(f'<span class="cc-chip2">Model score {_fmt(rec["model_score"] * 100)}</span>')
             c4.button("View", key=f"rec_{rec['rank']}", icon=":material/arrow_forward:",
                       on_click=lambda n=name: (st.session_state.__setitem__("ca_selected_career", n), nav.go("explore")))
 

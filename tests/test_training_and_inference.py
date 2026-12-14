@@ -131,3 +131,26 @@ def test_real_data_requires_provenance(trained, tmp_path):
     root, _, _ = trained
     with pytest.raises(ValueError, match="provenance"):
         train_and_evaluate(root / "data" / "raw" / "students.csv", "real", 42, root=tmp_path, verbose=False)
+
+
+def test_multiple_interests_and_activities_average_all_pairings():
+    from career_advisor.inference import load_artifacts, recommend
+    from career_advisor.ui.assessment import SAMPLES
+    bundle = load_artifacts()
+    base = dict(SAMPLES["Programming-oriented"])
+    single = recommend(base, bundle)
+    as_list = recommend({**base, "interest_area": [base["interest_area"]], "preferred_activity": [base["preferred_activity"]]}, bundle)
+    assert as_list["all_scores"] == single["all_scores"] and as_list["profile_combinations"] == 1
+    multi = recommend({**base, "interest_area": ["Technology", "Business"], "preferred_activity": ["Coding", "Analyzing Data"]}, bundle)
+    assert multi["profile_combinations"] == 4
+    assert abs(sum(multi["all_scores"].values()) - 1.0) < 1e-6
+    assert multi["input_profile"]["interest_area"] == ["Technology", "Business"]
+    from career_advisor.inference import _combinations
+    combos, w = _combinations({**base, "interest_area": ["Technology", "Business", "Healthcare"], "preferred_activity": ["Coding"]})
+    assert len(combos) == 3 and abs(w.sum() - 1) < 1e-9 and w[0] > w[1] == w[2]  # main choice weighs most
+    try:
+        recommend({**base, "interest_area": []}, bundle)
+    except ValueError as exc:
+        assert "required" in str(exc).lower()
+    else:
+        raise AssertionError("an empty selection must be rejected")

@@ -103,10 +103,10 @@ html,body,.stApp{font-family:'Inter',sans-serif;}
 .cc-ring span{position:relative;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;color:var(--cc-text);}
 .cc-ring-label{font-size:12px;color:var(--cc-muted);line-height:1.3;max-width:80px;}
 [data-testid="stButtonGroup"] [role="radiogroup"]{flex-wrap:wrap !important;gap:8px !important;}
-[data-testid="stButtonGroup"] button[role="radio"]{border-radius:999px !important;min-height:42px;padding:0 18px;border:1.5px solid #E5E7EB !important;background:#fff !important;color:var(--cc-text) !important;font-size:15px;}
-[data-testid="stButtonGroup"] button[role="radio"]:hover{border-color:var(--cc-brand) !important;background:var(--cc-soft) !important;transform:translateY(-1px);}
-[data-testid="stButtonGroup"] button[role="radio"][aria-checked="true"]{background:var(--cc-brand) !important;border-color:var(--cc-brand) !important;color:#fff !important;box-shadow:0 4px 12px rgba(88,83,248,.25);}
-[data-testid="stButtonGroup"] button[role="radio"][aria-checked="true"] p{color:#fff !important;}
+[data-testid="stButtonGroup"] button[role="radio"],[data-testid="stButtonGroup"] button[data-variant="pills"][aria-pressed]{border-radius:999px !important;min-height:42px;padding:0 18px;border:1.5px solid #E5E7EB !important;background:#fff !important;color:var(--cc-text) !important;font-size:15px;}
+[data-testid="stButtonGroup"] button[role="radio"]:hover,[data-testid="stButtonGroup"] button[data-variant="pills"][aria-pressed]:hover{border-color:var(--cc-brand) !important;background:var(--cc-soft) !important;transform:translateY(-1px);}
+[data-testid="stButtonGroup"] button[role="radio"][aria-checked="true"],[data-testid="stButtonGroup"] button[data-variant="pills"][aria-pressed="true"]{background:var(--cc-brand) !important;border-color:var(--cc-brand) !important;color:#fff !important;box-shadow:0 4px 12px rgba(88,83,248,.25);}
+[data-testid="stButtonGroup"] button[role="radio"][aria-checked="true"],[data-testid="stButtonGroup"] button[data-variant="pills"][aria-pressed="true"] p{color:#fff !important;}
 :is(.st-key-hero,.st-key-herotall) button{white-space:nowrap;padding:0 30px;min-height:52px;}
 :is(.st-key-hero,.st-key-herotall) button p{max-width:none !important;font-size:16px !important;color:#fff !important;}
 .cc-journey{padding-left:0 !important;margin-left:0 !important;}

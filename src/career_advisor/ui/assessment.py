@@ -9,6 +9,7 @@ from . import components as UI
 from . import nav
 
 STEPS = ["Your subjects", "Your skills", "Your interests"]
+MULTI = {"interest_area", "preferred_activity"}
 STEP_FIELDS = {1: S.numeric_columns(), 2: S.skill_columns(), 3: S.categorical_columns()}
 SKILL_HELP = {"programming_skill": "Writing and understanding code", "analytical_skill": "Breaking a problem into smaller parts",
               "communication_skill": "Expressing ideas clearly", "creativity_skill": "Developing ideas and alternatives",
@@ -35,6 +36,8 @@ def wk(field: str) -> str:
 
 
 def _message(field: str) -> str:
+    if field in MULTI:
+        return f"Choose at least one option for {S.field_label(field)}."
     if field in S.numeric_columns():
         return f"Enter a {SUBJECT[field].lower()} score between 0 and 100."
     if field in S.skill_columns():
@@ -47,6 +50,12 @@ def _collect(step: int) -> tuple[dict, dict]:
     for f in STEP_FIELDS[step]:
         raw = st.session_state.get(wk(f))
         try:
+            if f in MULTI:
+                if not raw:
+                    raise ValueError
+                extras = st.session_state.get(wk(f) + "_x") or []
+                vals[f] = list(dict.fromkeys(S.validate_value(f, x) for x in [raw, *extras]))  # main choice first
+                continue
             if raw is None:
                 raise ValueError
             vals[f] = S.validate_value(f, raw)
@@ -76,10 +85,11 @@ def _back(step: int) -> None:
 def _clear_widgets() -> None:
     for f in S.feature_columns():
         st.session_state.pop(wk(f), None)
+        st.session_state.pop(wk(f) + "_x", None)
 
 
 def _load_sample(sample: dict) -> None:
-    st.session_state["ca_draft"] = dict(sample)
+    st.session_state["ca_draft"] = {k: ([v] if k in MULTI else v) for k, v in sample.items()}
     st.session_state["ca_errors"] = {}
     st.session_state["ca_step"] = 1
     _clear_widgets()
@@ -130,7 +140,13 @@ def _error_summary() -> None:
 def _seed(fields: list[str]) -> None:
     draft = st.session_state["ca_draft"]
     for f in fields:
-        st.session_state.setdefault(wk(f), draft[f])
+        v = draft[f]
+        if f in MULTI:
+            v = [v] if isinstance(v, str) else (v or [])
+            st.session_state.setdefault(wk(f), v[0] if v else None)
+            st.session_state.setdefault(wk(f) + "_x", v[1:])
+            continue
+        st.session_state.setdefault(wk(f), v)
 
 
 def _nav_buttons(step: int, label: str) -> None:
@@ -184,10 +200,15 @@ def _step3(schema: dict, bundle) -> None:
     _seed(STEP_FIELDS[3])
     with st.form("assess_step3"):
         st.header("What kind of work interests you?")
-        st.write("Choose what feels closest today; interests can change.")
+        st.write("Choose what feels closest today; interests can change. Pick your main interest and activity, then add any others you like. The main choice counts most.")
         _error_summary()
         for f in STEP_FIELDS[3]:
-            st.pills(S.field_label(f), schema["categorical"][f]["values"], selection_mode="single", key=wk(f))
+            if f in MULTI:
+                label = S.field_label(f)
+                st.pills(f"Main {label.lower()}", schema["categorical"][f]["values"], selection_mode="single", key=wk(f))
+                st.pills(f"Also interested in (optional)", schema["categorical"][f]["values"], selection_mode="multi", key=wk(f) + "_x")
+            else:
+                st.pills(S.field_label(f), schema["categorical"][f]["values"], selection_mode="single", key=wk(f))
             _field_error(f)
         st.caption("Work style and work environment are collected for exploration and may have little influence in the demo model.")
         with st.expander("Review my profile"):
@@ -195,7 +216,10 @@ def _step3(schema: dict, bundle) -> None:
             rows = []
             for f in S.feature_columns():
                 v = st.session_state.get(wk(f), draft[f]) if f in STEP_FIELDS[3] else draft[f]
-                rows.append({"Field": UI.display_label(f), "Your value": "Not selected" if v is None else str(v)})
+                if f in MULTI and f in STEP_FIELDS[3]:
+                    main = st.session_state.get(wk(f))
+                    v = [main, *[x for x in (st.session_state.get(wk(f) + "_x") or []) if x != main]] if main else None
+                rows.append({"Field": UI.display_label(f), "Your value": "Not selected" if v in (None, [], "") else (", ".join(v) if isinstance(v, (list, tuple)) else str(v))})
             st.dataframe(rows, hide_index=True, width="stretch")
         pending = st.session_state["ca_submit_pending"]
         _nav_buttons(3, "See my suggestions")

@@ -69,3 +69,7 @@ New: `ui/theme.py`, `ui/components.py`, `ui/nav.py`, `ui/assessment.py`, `ui/res
 - Dropdown options now use a single highlight layer (selected vs hover/focus no longer stack).
 - Outfit is the only font (icons and code excepted). Active sidebar item is solid brand purple (active state set by key, since Streamlit exposes no stable active class). Sidebar padding tightened; new logo tile + one-line title.
 - Model performance is hidden from the menu (the page still exists at /performance and is covered by tests).
+
+## Revision 8: multiple interests and activities
+- Interest area and preferred activity accept several selections (work style and work environment stay single-choice because they do not influence the demo labels).
+- The model was trained on one value of each, so the app scores every interest x activity pairing with the same saved pipeline and averages the scores. The result records `profile_combinations` and the Recommendations page states when averaging was used. Model, schema and training are unchanged. A selection of one behaves exactly as before (tested).

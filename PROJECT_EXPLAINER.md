@@ -81,7 +81,7 @@ The layout is a fixed purple sidebar plus a sticky top bar with the page title a
 ### Assessment
 - A three-step flow: subjects, skills, interests.
 - Each step validates before you continue. There is a marks-to-percentage converter and sample profiles to try.
-- Interests are chosen with clickable chips.
+- Interests are chosen with clickable chips. Interest area and preferred activity allow several choices: the app scores every pairing with the same saved model and averages the scores (the model itself was trained on one choice at a time).
 - Answers are kept in Streamlit session state only. Nothing is saved to disk.
 
 *Demonstrates:* input validation, multi-step forms with state, and data that matches the model's exact feature schema.

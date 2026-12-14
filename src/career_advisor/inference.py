@@ -1,6 +1,7 @@
 """Trusted local artifact loader and top-three scoring. Load only artifacts you trained yourself."""
 from __future__ import annotations
 
+import itertools
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -8,6 +9,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+import pandas as pd
 import sklearn
 
 from . import catalog as C
@@ -81,26 +83,58 @@ def load_artifacts(model_dir: Path | None = None, reports_dir: Path | None = Non
     return ModelBundle(model, metadata, metrics, classes)
 
 
+MULTI_FIELDS = ("interest_area", "preferred_activity")  # may hold several values; the first one is the main choice
+MAIN_WEIGHT = 0.7  # share of a multi-choice field given to the main choice; extras split the remaining 0.3
+
+
+def _weights(n: int) -> list[float]:
+    return [1.0] if n == 1 else [MAIN_WEIGHT] + [(1 - MAIN_WEIGHT) / (n - 1)] * (n - 1)
+
+
+def _combinations(profile: dict) -> tuple[list[dict], np.ndarray]:
+    """Expand list-valued categorical fields into every pairing with a weight (single-valued profiles give one pairing, weight 1)."""
+    options, weights = {}, {}
+    for f in S.categorical_columns():
+        v = profile.get(f)
+        vals = list(dict.fromkeys(v)) if isinstance(v, (list, tuple)) else [v]
+        options[f] = vals or [None]  # empty selection -> "required" error from validation
+        weights[f] = _weights(len(options[f]))
+    names = list(options)
+    combos = [dict(profile, **dict(zip(names, c))) for c in itertools.product(*options.values())]
+    w = np.array([np.prod(ws) for ws in itertools.product(*(weights[n] for n in names))])
+    return combos, w / w.sum()
+
+
 def recommend(profile: dict, bundle: ModelBundle) -> dict:
-    """Validate a raw profile, score all ten classes with the saved pipeline, return top three."""
-    row = S.validate_profile(profile)
-    scores = np.asarray(bundle.model.predict_proba(row))[0]
-    if not np.all(np.isfinite(scores)):
-        raise ArtifactError("Model returned non-finite scores.")
+    """Validate a raw profile, score all ten classes with the saved pipeline, return top three.
+
+    interest_area and preferred_activity may hold several values (first = main choice). The model was trained on one value of each,
+    so every pairing is scored with the same saved pipeline and the scores are combined with a weighted average
+    (main choice 70%, extras share 30%).
+    """
+    combos, weights = _combinations(profile)
+    rows = pd.concat([S.validate_profile(c) for c in combos], ignore_index=True)
+    proba = np.asarray(bundle.model.predict_proba(rows))
+    scores = weights @ proba
+    row = rows.iloc[[0]]
     # Align by estimator order (bundle.classes), then rank: score desc, name asc
     order = E.rank_scores(scores, bundle.classes)[0]
-    clean_profile = {k: (v.item() if hasattr(v, "item") else v) for k, v in row.iloc[0].to_dict().items()}
+    first = {k: (v.item() if hasattr(v, "item") else v) for k, v in row.iloc[0].to_dict().items()}
+    clean_profile = dict(first)
+    for f in S.categorical_columns():
+        if isinstance(profile.get(f), (list, tuple)):
+            clean_profile[f] = list(dict.fromkeys(r[f] for r in rows.to_dict("records")))
     catalog = C.load_catalog()
     recs = []
     for rank, j in enumerate(order[:3], start=1):
         career = bundle.classes[j]
         recs.append({"rank": rank, "career": career, "model_score": float(scores[j]),
                      "description": catalog[career]["description"], "core_skills": [S.field_label(f) for f in catalog[career]["core_skills"]],
-                     "strengths_matched": C.strengths_for(career, clean_profile),
-                     "skills_to_develop": C.skills_to_develop(career, clean_profile),
+                     "strengths_matched": C.strengths_for(career, first),
+                     "skills_to_develop": C.skills_to_develop(career, first),
                      "learning_actions": catalog[career]["learning_actions"]})
     return {"schema_version": RESPONSE_SCHEMA_VERSION, "run_id": bundle.run_id, "model_name": bundle.metadata["model_name"],
             "dataset_source": bundle.source, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "input_profile": clean_profile, "recommendations": recs,
+            "input_profile": clean_profile, "profile_combinations": len(rows), "recommendations": recs,
             "all_scores": {bundle.classes[j]: float(scores[j]) for j in order},
             "disclaimer": DISCLAIMER + (" " + SYNTHETIC_NOTE if bundle.source == "synthetic" else "")}

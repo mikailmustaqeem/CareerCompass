@@ -58,7 +58,8 @@ def draft_matches_result() -> bool:
         if a is None or b is None:
             return False
         if f in S.categorical_columns():
-            if a != b:
+            norm = lambda x: (x[0], frozenset(x[1:])) if isinstance(x, (list, tuple)) else (x, frozenset())  # noqa: E731
+            if norm(a) != norm(b):
                 return False
         elif float(a) != float(b):
             return False

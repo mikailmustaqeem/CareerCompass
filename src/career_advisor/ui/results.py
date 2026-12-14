@@ -26,7 +26,10 @@ def _summary(res: dict) -> None:
     top = [f"{UI.display_label(f)} ({p[f]})" for f in skills if p[f] >= 4][:3]
     with st.container(border=True):
         st.subheader("Your submitted profile")
-        st.write(f"**Interest area:** {p['interest_area']} · **Preferred activity:** {p['preferred_activity']}")
+        join = lambda v: (v[0] + (f" (also {', '.join(v[1:])})" if len(v) > 1 else "")) if isinstance(v, (list, tuple)) else str(v)  # noqa: E731
+        st.write(f"**Interest area:** {join(p['interest_area'])} · **Preferred activity:** {join(p['preferred_activity'])}")
+        if res.get("profile_combinations", 1) > 1:
+            st.caption(f"You chose several options, so the model scored {res['profile_combinations']} combinations and combined them, giving your main choices the most weight. It was trained on one choice at a time.")
         st.write("**Highest self-ratings:** " + (", ".join(top) if top else "none rated 4 or above"))
         st.caption("Summaries use what you entered. They are not measured talents.")
 

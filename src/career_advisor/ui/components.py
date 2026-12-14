@@ -96,6 +96,7 @@ def hero(title: str, subtitle: str, cta: tuple[str, str] | None = None) -> None:
 def score_ring(score: float) -> None:
     """Circular model-score badge (static HTML; the score is a number, not a probability of success)."""
     pct = max(0.0, min(1.0, score)) * 100
+    label = "&lt;1%" if 0 < pct < 1 else f"{pct:.0f}%"
     st.html(f'<div class="cc-ring-wrap"><div class="cc-ring" role="img" aria-label="Model score {pct:.1f} percent" '
-            f'style="background:conic-gradient(#5853F8 {pct * 3.6:.1f}deg,#E5E7EB 0)"><span>{pct:.0f}%</span></div>'
+            f'style="background:conic-gradient(#5853F8 {pct * 3.6:.1f}deg,#E5E7EB 0)"><span>{label}</span></div>'
             f'<div class="cc-ring-label">Model score<br>(uncalibrated)</div></div>')
