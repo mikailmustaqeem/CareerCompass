@@ -259,7 +259,6 @@ def render() -> None:
             _side_panel(bundle, step)
     if st.session_state["ca_submit_pending"]:
         _run_inference(bundle)
-    UI.status_notice(bundle)
     with st.expander("Try a sample profile"):
         st.caption("Samples only fill in the form. They illustrate behavior and are not guaranteed outcomes.")
         cols = st.columns(len(SAMPLES))

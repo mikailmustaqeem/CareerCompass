@@ -110,7 +110,7 @@ def test_schema_unchanged_fifteen_fields():
 def test_home_and_navigation_present():
     at = _app("home")
     assert not at.exception
-    assert any(t.value == "Find a direction that feels right." for t in at.title)
+    assert any("Welcome to Career Compass" in (e.value or "") for e in at.get("html"))
     assert [b.label for b in at.button if b.label == "Start assessment"]
 
 

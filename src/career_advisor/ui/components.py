@@ -57,47 +57,35 @@ def unavailable(error: str | None) -> None:
                 st.caption(error)
 
 
-LOGO = '<span class="cc-logo-ico" aria-hidden="true"></span>'
+LOGO = '<span class="ic-logo" aria-hidden="true"></span>'
 
 
-_NAV_JS = """<script>
-(function () {
-  var w = window.parent, d = w.document;
-  if (w.__ccNavInit) return; w.__ccNavInit = true;
-  var last = 0;
-  function nav() { return d.querySelector('.st-key-topnav'); }
-  d.addEventListener('scroll', function (e) {
-    var t = e.target, isMain = t && t.getAttribute && t.getAttribute('data-testid') === 'stMain';
-    if (!(t === d || isMain)) return;
-    var y = isMain ? t.scrollTop : (d.scrollingElement || d.documentElement).scrollTop, n = nav();
-    if (!n) return;
-    if (y <= 24) n.classList.remove('cc-hide');
-    else if (y > last + 6) n.classList.add('cc-hide');
-    else if (y < last - 6) n.classList.remove('cc-hide');
-    last = y;
-  }, true);
-  d.addEventListener('focusin', function (e) {
-    var n = nav(); if (n && n.contains(e.target)) n.classList.remove('cc-hide');
-  });
-})();
-</script>"""
+SIDEBAR = [("WORKSPACE", [("home", "Dashboard", ":material/dashboard:"), ("assessment", "Assessment", ":material/edit_note:"),
+                          ("suggestions", "Recommendations", ":material/explore:"), ("explore", "Explore careers", ":material/travel_explore:")]),
+           ("INFO", [("about", "About project", ":material/info:")])]  # "performance" page still exists but is hidden from the menu for now
+SUBTITLES = {"home": "Your career command center", "assessment": "Tell us about your subjects, skills and interests", "suggestions": "Your ranked career suggestions",
+             "explore": "Browse the ten career fields", "performance": "How the models were evaluated", "about": "Data, model and limits"}
 
 
-def topnav(pages: dict, nav: list) -> None:
-    """Floating top navigation: hides when scrolling down and returns when scrolling up (see _NAV_JS)."""
-    with st.container(key="topnav", horizontal=True, vertical_alignment="center", gap="small"):
-        st.html(f'<div class="cc-logo">{LOGO}<span class="cc-logo-name">CAREER COMPASS</span></div>')
-        with st.container(key="navlinks", horizontal=True, vertical_alignment="center", gap="small"):
-            for key, label, _ in nav:
-                st.page_link(pages[key], label=label)
-        if st.button("Start assessment", type="primary", key="nav_cta"):
-            st.switch_page(pages["assessment"])
-    with st.container(key="jshost"):
-        st.iframe(_NAV_JS, height=1)
+def sidebar(pages: dict, current: str = "home") -> None:
+    with st.sidebar:
+        st.html('<div class="cc-brand"><span class="cc-brand-tile"><span class="ic-logo"></span></span><span class="cc-brand-name">Career Compass</span></div>')
+        for cat, items in SIDEBAR:
+            st.html(f'<div class="cc-side-cat">{cat}</div>')
+            for key, label, icon in items:
+                with st.container(key=f"navactive_{key}" if key == current else f"nav_{key}"):
+                    st.page_link(pages[key], label=label, icon=icon)
 
 
-def hero(title: str, subtitle: str, cta: tuple[str, str] | None = None, tall: bool = False) -> None:
-    with st.container(key="herotall" if tall else "hero"):
+def topbar(key: str, title: str) -> None:
+    from . import nav as _nav
+    with st.container(key="topbar", horizontal=True, vertical_alignment="center"):
+        st.html(f'<div><div class="cc-tb-title">{html.escape(title)}</div><div class="cc-tb-sub">{html.escape(SUBTITLES.get(key, ""))}</div></div>')
+        st.button("Start assessment", key="nav_cta", icon=":material/add:", on_click=_nav.go, args=("assessment",))
+
+
+def hero(title: str, subtitle: str, cta: tuple[str, str] | None = None) -> None:
+    with st.container(key="hero"):
         st.title(title)
         st.write(subtitle)
         if cta:
@@ -109,5 +97,5 @@ def score_ring(score: float) -> None:
     """Circular model-score badge (static HTML; the score is a number, not a probability of success)."""
     pct = max(0.0, min(1.0, score)) * 100
     st.html(f'<div class="cc-ring-wrap"><div class="cc-ring" role="img" aria-label="Model score {pct:.1f} percent" '
-            f'style="background:conic-gradient(#C2570C {pct * 3.6:.1f}deg,#EFE5D8 0)"><span>{pct:.0f}%</span></div>'
+            f'style="background:conic-gradient(#5853F8 {pct * 3.6:.1f}deg,#E5E7EB 0)"><span>{pct:.0f}%</span></div>'
             f'<div class="cc-ring-label">Model score<br>(uncalibrated)</div></div>')

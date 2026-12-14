@@ -59,7 +59,7 @@ def _card(rec: dict, label: str, featured: bool, key: str) -> None:
 
 def _all_scores(res: dict) -> None:
     df = pd.DataFrame({"Career": list(res["all_scores"]), "Model score (%)": [v * 100 for v in res["all_scores"].values()]})
-    chart = alt.Chart(df).mark_bar(color="#C2570C").encode(
+    chart = alt.Chart(df).mark_bar(color="#5853F8").encode(
         x=alt.X("Model score (%):Q", scale=alt.Scale(domain=[0, 100]), axis=alt.Axis(format="d", title="Model score (%)")),
         y=alt.Y("Career:N", sort=None, axis=alt.Axis(labelLimit=260, title=None)), tooltip=["Career", alt.Tooltip("Model score (%)", format=".1f")])
     st.altair_chart(chart, width="stretch")
@@ -73,8 +73,7 @@ def render() -> None:
     if res is None:
         UI.header(None, "Your shortlist starts with your profile")
         st.write("Answer a few questions about your subjects, skills and interests, and we’ll suggest three career fields to explore.")
-        UI.status_notice(bundle)
-        st.button("Start assessment", type="primary", on_click=nav.go, args=("assessment",))
+        st.button("Build my profile", type="primary", on_click=nav.go, args=("assessment",))
         return
     UI.header(None, "Your career exploration shortlist", "Three fields to investigate based on your submitted profile.")
     st.html(f'<div class="cc-notice">Educational demo · {"Synthetic demo data" if res["dataset_source"] == "synthetic" else "Real dataset · see source"}'

@@ -45,9 +45,9 @@ def _overview(m: dict) -> None:
     df["lo"], df["hi"] = (df["mean"] - df["std"]).clip(lower=0), df["mean"] + df["std"]
     base = alt.Chart(df).encode(y=alt.Y("Model:N", sort=None, axis=alt.Axis(labelLimit=220, title=None)))
     bars = base.mark_bar().encode(x=alt.X("mean:Q", scale=alt.Scale(domain=[0, 1]), title="CV macro-F1 (mean, with ± 1 std)"),
-                                  color=alt.Color("selected:N", scale=alt.Scale(domain=["Selected by CV", "Other"], range=["#C2570C", "#B8A99A"]), legend=alt.Legend(title=None)),
+                                  color=alt.Color("selected:N", scale=alt.Scale(domain=["Selected by CV", "Other"], range=["#5853F8", "#B9BCC8"]), legend=alt.Legend(title=None)),
                                   tooltip=["Model", alt.Tooltip("mean:Q", format=".3f"), alt.Tooltip("std:Q", format=".3f")])
-    err = base.mark_rule(color="#1F2430").encode(x="lo:Q", x2="hi:Q")
+    err = base.mark_rule(color="#111827").encode(x="lo:Q", x2="hi:Q")
     st.altair_chart(bars + err, width="stretch")
     st.caption("Error bars show the standard deviation across the 5 cross-validation folds. This is fold variability, not a confidence interval. "
                "The cross-validation score for the dummy baseline is the reference point for chance-level behaviour.")
@@ -74,7 +74,7 @@ def _errors(m: dict) -> None:
     base = alt.Chart(df).encode(x=alt.X("Predicted:N", sort=labels, axis=alt.Axis(labelAngle=-40, labelLimit=170, title="Predicted career")),
                                 y=alt.Y("Actual:N", sort=labels, axis=alt.Axis(labelLimit=170, title="Actual career")))
     heat = base.mark_rect().encode(color=alt.Color("value:Q", scale=alt.Scale(scheme="blues"), legend=None), tooltip=["Actual", "Predicted", "text"])
-    txt = base.mark_text(fontSize=11).encode(text="text:N", color=alt.condition(alt.datum.value > (50 if norm else max(df["value"]) / 2), alt.value("white"), alt.value("#1F2430")))
+    txt = base.mark_text(fontSize=11).encode(text="text:N", color=alt.condition(alt.datum.value > (50 if norm else max(df["value"]) / 2), alt.value("white"), alt.value("#111827")))
     st.altair_chart((heat + txt).properties(height=480), width="stretch")
     st.caption(f"Rows are actual careers and columns are predicted careers for the {m['winner']} on the held-out partition. "
                "A diagonal cell is a correct prediction; off-diagonal cells are mix-ups.")
@@ -100,7 +100,7 @@ def _details(m: dict, bundle) -> None:
     st.write(f"Missing cells: {a['missing_cells_total']} ({a['missing_cell_rate']:.2%} of feature cells). "
              f"Duplicates removed: {a['exact_duplicates_removed']}. Conflicting rows removed: {a['conflicting_rows_removed']}.")
     dist = pd.DataFrame({"Career": list(a["class_counts"]), "Rows": list(a["class_counts"].values())})
-    st.altair_chart(alt.Chart(dist).mark_bar(color="#C2570C").encode(x=alt.X("Rows:Q", title="Rows after cleaning"),
+    st.altair_chart(alt.Chart(dist).mark_bar(color="#5853F8").encode(x=alt.X("Rows:Q", title="Rows after cleaning"),
                     y=alt.Y("Career:N", sort="-x", axis=alt.Axis(labelLimit=240, title=None))), width="stretch")
     with st.expander("Missing values by feature"):
         st.dataframe(pd.Series(a["missing_cells_by_column"], name="Missing cells").rename_axis("Feature").reset_index(), hide_index=True, width="stretch")

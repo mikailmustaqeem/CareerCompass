@@ -49,3 +49,23 @@ New: `ui/theme.py`, `ui/components.py`, `ui/nav.py`, `ui/assessment.py`, `ui/res
 - Replaced the step progress bar with a "STEP X OF 3" label plus a checklist in the side panel; interests/work preferences are now selectable chips instead of dropdowns; model-score bars replaced by circular score rings.
 - Model: generator noise 0.12 → 0.05, Logistic Regression added. CV macro-F1 0.36 → 0.671; holdout accuracy 0.35 → 0.622; top-3 0.70 → 0.922. Tests: 39 passed.
 - Verified with headless Chrome at 1920/1024/390 px (no horizontal scroll) including chip selection and submitting to the results page.
+
+## Revision 5: dashboard layout (purple, left sidebar)
+- Reference: a dashboard with a left sidebar, top bar, stat cards, chart, highlighted side card and ranked list. Rebuilt with purple tokens (#5853F8), Inter + Outfit fonts (from Google Fonts, sans-serif fallback offline) and the existing motion system.
+- Sidebar replaces the floating navbar; a top bar shows the page title and a "Start assessment" button. The photo hero was removed (`static/hero.jpg` deleted); other pages use a compact purple banner.
+- Dashboard home uses real data only: subject average, skills rated 4+, interest choices, top match; a model-score chart for the ten careers; a "next step" card driven by profile state; ranked recommendations with "Model score" chips (uncalibrated, not "match"); skill ratings.
+- Deliberately omitted because nothing real backs them: names/greetings, search, notifications, Ask AI, saved items, interviews, application counters.
+- The performance page is recoloured only; its layout is unchanged.
+- Tests: 39 passed; checked in headless Chrome at 1440 px.
+
+## Revision 6: sidebar/top-bar polish and motion
+- Sidebar is fixed (collapse/expand controls hidden), logo pinned at the top above the navigation, "Educational prototype" footer removed (synthetic-data notice remains on every page). "Career recommendations" shortened to "Recommendations" so labels never truncate.
+- Top bar is a sticky padded card; "Start assessment" appears only there (other prompts read "Build my profile").
+- Explore cards are equal height (measured 295 px for all ten) with the button pinned to the bottom.
+- Motion: sidebar slide-in with stagger, top-bar drop-in, stat-card stagger, hover lift on cards/coach panel/sidebar links, press feedback on buttons, chart fade-in; disabled under prefers-reduced-motion. Tests: 39 passed.
+
+## Revision 7
+- Career detail page rebuilt: breadcrumb back link at top-left, purple banner, three cards (skills, learning steps, next actions).
+- Dropdown options now use a single highlight layer (selected vs hover/focus no longer stack).
+- Outfit is the only font (icons and code excepted). Active sidebar item is solid brand purple (active state set by key, since Streamlit exposes no stable active class). Sidebar padding tightened; new logo tile + one-line title.
+- Model performance is hidden from the menu (the page still exists at /performance and is covered by tests).

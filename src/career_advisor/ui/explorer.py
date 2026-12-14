@@ -29,17 +29,27 @@ def _icon(entry: dict) -> str:
 
 
 def _details(name: str, entry: dict) -> None:
-    st.button("Back to careers", on_click=_select, args=(None,), icon=":material/arrow_back:")
-    st.header(f"{name}")
-    UI.chips([entry["interest_area"] + " (catalog group)"])
-    st.subheader("Overview")
-    st.write(entry["description"])
-    st.subheader("Foundational skills")
-    for f in entry["core_skills"]:
-        st.write(f"- {UI.display_label(f)}")
-    st.subheader("Practical learning activities")
-    for a in entry["learning_actions"]:
-        st.write(f"- {a}")
+    import html as _h
+    with st.container(key="crumbs", horizontal=True, vertical_alignment="center", gap="small"):
+        st.button("Explore careers", on_click=_select, args=(None,), icon=":material/arrow_back:", type="tertiary", key="back_btn")
+        st.html(f'<span class="cc-crumb">/ {_h.escape(name)}</span>')
+    with st.container(key="careerhero"):
+        st.html(f'<span class="cc-heroeyebrow">{_h.escape(entry["interest_area"].upper())} · CATALOG GROUP</span>')
+        st.markdown(f"## {_icon(entry)} {name}")
+        st.write(entry["description"])
+    c1, c2, c3 = st.columns([1, 1.4, 1], gap="medium")
+    with c1, st.container(border=True, key="detail_skills"):
+        st.html('<p class="cc-panelhead">Foundational skills</p><p class="cc-panelsub">What this field leans on most</p>')
+        st.html("".join(f'<div class="cc-skillrow"><span class="ic-nx"></span>{_h.escape(UI.display_label(f))}</div>' for f in entry["core_skills"]))
+    with c2, st.container(border=True, key="detail_steps"):
+        st.html('<p class="cc-panelhead">Practical learning activities</p><p class="cc-panelsub">Small first steps you can try</p>')
+        st.html("".join(f'<div class="cc-stepitem"><span class="n">{i}</span><span>{_h.escape(a)}</span></div>' for i, a in enumerate(entry["learning_actions"], 1)))
+    with c3, st.container(border=True, key="detail_next"):
+        st.html('<p class="cc-panelhead">Where to next</p><p class="cc-panelsub">See how this field fits you</p>')
+        from . import nav as _nav
+        st.button("Build my profile", on_click=_nav.go, args=("assessment",), icon=":material/edit_note:", width="stretch", key="detail_cta1")
+        if st.session_state.get("ca_result"):
+            st.button("My recommendations", on_click=_nav.go, args=("suggestions",), icon=":material/explore:", width="stretch", key="detail_cta2")
     st.caption(C.catalog_note())
 
 
@@ -47,7 +57,6 @@ def render() -> None:
     catalog = C.load_catalog()
     sel = st.session_state.get("ca_selected_career")
     if sel in catalog:
-        UI.header(None, "Discover the career fields")
         _details(sel, catalog[sel])
         return
     UI.header(None, "Discover the career fields", "Browse the ten fields in this app. Descriptions are general educational guidance.")
@@ -74,7 +83,7 @@ def render() -> None:
     for i in range(0, len(items), 3):
         cols = st.columns(3)
         for col, (name, entry) in zip(cols, items[i:i + 3]):
-            with col, st.container(border=True):
+            with col, st.container(border=True, key=f"career_{name}"):
                 st.markdown(f"### {_icon(entry)} {name}")
                 st.write(entry["description"])
                 UI.chips([UI.display_label(f) for f in entry["core_skills"]])
