@@ -1,7 +1,7 @@
 """App shell: pages, sidebar, top bar and routing (shared by app.py and the tests)."""
 import streamlit as st
 
-from . import about, assessment, explorer, home, nav, performance, results, theme
+from . import about, assessment, explorer, home, nav, performance, results, storage, theme
 from .components import sidebar, topbar
 
 PAGE_DEFS = [("home", home.render, "Dashboard"), ("assessment", assessment.render, "Assessment"), ("suggestions", results.render, "Career recommendations"),
@@ -11,6 +11,7 @@ PAGE_DEFS = [("home", home.render, "Dashboard"), ("assessment", assessment.rende
 def run(start: str = "home") -> None:
     theme.inject_css()
     nav.init_state()
+    storage.restore()
     pages = {key: st.Page(fn, title=title, url_path=key, default=(key == start)) for key, fn, title in PAGE_DEFS}
     nav.PAGES.update(pages)
     current = st.navigation(list(pages.values()), position="hidden")
@@ -18,3 +19,4 @@ def run(start: str = "home") -> None:
     sidebar(pages, key)
     topbar(key, current.title)
     current.run()
+    storage.save()

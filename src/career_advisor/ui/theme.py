@@ -266,6 +266,12 @@ html,body,.stApp,.stApp *:not([data-testid="stIconMaterial"]):not([translate="no
 .cc-brand{justify-content:center !important;padding:0 0 18px !important;}
 .cc-side-cat{text-align:center;margin:22px 0 8px !important;position:relative;}
 .cc-side-cat::before,.cc-side-cat::after{content:"";position:absolute;top:50%;width:26%;height:1px;background:#E5E7EB;}.cc-side-cat::before{left:0}.cc-side-cat::after{right:0}
+/* job requirement chips */
+.cc-reqhead{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7280;margin:12px 0 6px;}.cc-reqhead span{font-weight:400;text-transform:none;letter-spacing:0;color:#9CA3AF;}
+.cc-chip.ok{background:#DCFCE7;border-color:#BBF7D0;color:#15803D;}
+.cc-chip.mid{background:#FEF3C7;border-color:#FDE68A;color:#B45309;}
+.cc-chip.low{background:#F3F4F6;border-color:#E5E7EB;color:#6B7280;}
+.cc-ring-note{font-size:11px;color:#6B7280;text-align:right;margin-top:4px;}
 </style>
 """
 

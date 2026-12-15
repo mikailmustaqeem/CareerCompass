@@ -33,6 +33,15 @@ def chips(items: list[str]) -> None:
         st.html('<div class="cc-chips">' + "".join(f'<span class="cc-chip">{html.escape(i)}</span>' for i in items) + "</div>")
 
 
+def requirements(items: list[tuple[str, int]]) -> None:
+    """Job requirement chips: each shows the student's own level (1-5) for that skill; colour = how well it is met."""
+    if not items:
+        return
+    kind = lambda lv: "ok" if lv >= 4 else ("mid" if lv >= 3 else "low")  # noqa: E731
+    st.html('<div class="cc-reqhead">Job requirements <span>· your level for each skill</span></div><div class="cc-chips">'
+            + "".join(f'<span class="cc-chip {kind(lv)}">{html.escape(name)} · {lv}/5</span>' for name, lv in items) + "</div>")
+
+
 def provenance_label(bundle: ModelBundle | None) -> str:
     if bundle is None:
         return "Data source unavailable"

@@ -7,12 +7,18 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from .. import catalog as C
 from .. import schema as S
 from . import components as UI
 from . import nav
 
 SIMILAR_GAP = 0.10
 LABELS = ["First suggestion", "Another field to explore", "Another field to explore"]
+
+
+def _pct(v: float) -> str:
+    p = v * 100
+    return "<1%" if 0 < p < 1 else f"{p:.0f}%"
 
 
 def _explore(career: str) -> None:
@@ -40,10 +46,18 @@ def _card(rec: dict, label: str, featured: bool, key: str) -> None:
         with head:
             st.html(f'<span class="cc-rank">#{rec["rank"]} · {label}</span>')
             st.subheader(rec["career"])
+        res = st.session_state.get("ca_result") or {}
         with ring:
             UI.score_ring(rec["model_score"])
+            if res.get("profile_combinations", 1) > 1:
+                st.html(f'<div class="cc-ring-note">Main choices only: {_pct(rec.get("main_choice_score", rec["model_score"]))}</div>')
         st.write(rec["description"])
-        UI.chips([UI.ui_text(s) for s in rec["core_skills"][:3]])
+        profile = res.get("input_profile", {})
+        reqs = []
+        for f in C.load_catalog()[rec["career"]]["core_skills"]:
+            if f in profile:
+                reqs.append((UI.ui_text(UI.display_label(f)), max(1, min(5, round(C.skill_level(f, profile[f]))))))
+        UI.requirements(reqs)
         if featured:
             for a in rec["learning_actions"][:2]:
                 st.write(f"- {a}")
@@ -79,8 +93,6 @@ def render() -> None:
         st.button("Build my profile", type="primary", on_click=nav.go, args=("assessment",))
         return
     UI.header(None, "Your career exploration shortlist", "Three fields to investigate based on your submitted profile.")
-    st.html(f'<div class="cc-notice">Educational demo · {"Synthetic demo data" if res["dataset_source"] == "synthetic" else "Real dataset · see source"}'
-            f' · Model {res["model_name"]}, run {res["run_id"]}</div>')
     if not nav.draft_matches_result():
         st.warning("Profile changed — update suggestions. The shortlist below still reflects your last submitted profile.", icon=":material/sync_problem:")
     c1, c2, _ = st.columns([1, 1.2, 3])

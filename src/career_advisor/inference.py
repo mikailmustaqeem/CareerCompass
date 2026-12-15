@@ -128,7 +128,7 @@ def recommend(profile: dict, bundle: ModelBundle) -> dict:
     recs = []
     for rank, j in enumerate(order[:3], start=1):
         career = bundle.classes[j]
-        recs.append({"rank": rank, "career": career, "model_score": float(scores[j]),
+        recs.append({"rank": rank, "career": career, "model_score": float(scores[j]), "main_choice_score": float(proba[0][j]),
                      "description": catalog[career]["description"], "core_skills": [S.field_label(f) for f in catalog[career]["core_skills"]],
                      "strengths_matched": C.strengths_for(career, first),
                      "skills_to_develop": C.skills_to_develop(career, first),

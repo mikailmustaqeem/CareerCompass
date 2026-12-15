@@ -73,3 +73,13 @@ New: `ui/theme.py`, `ui/components.py`, `ui/nav.py`, `ui/assessment.py`, `ui/res
 ## Revision 8: multiple interests and activities
 - Interest area and preferred activity accept several selections (work style and work environment stay single-choice because they do not influence the demo labels).
 - The model was trained on one value of each, so the app scores every interest x activity pairing with the same saved pipeline and averages the scores. The result records `profile_combinations` and the Recommendations page states when averaging was used. Model, schema and training are unchanged. A selection of one behaves exactly as before (tested).
+
+## Revision 9: browser-only saved profile
+- The draft profile is stored in the student's own browser (localStorage, via an `st.components.v2` component) so a refresh or return visit restores it. Nothing is written on the server; each browser only sees its own data.
+- Stored data is untrusted: it is re-validated field by field and suggestions are recomputed with the current saved model rather than read back. Tampered data is ignored. "Reset profile" removes the stored copy.
+- This is automatic (no opt-in), as requested; the assessment side panel states where answers are kept. Verified in headless Chrome: save, reload restore, reset clears. Tests: `tests/test_storage.py`.
+
+## Revision 10: requirement chips and score context
+- Recommendation cards show a "Job requirements" row: each core skill carries the student's own level (n/5), coloured green (4+), amber (3) or grey (below 3), so the chips differ per student instead of repeating catalog text.
+- When several interests/activities were chosen, each card also shows "Main choices only: x%" (`main_choice_score` in the result), explaining why the blended score is lower.
+- The top "Educational demo ... run id" banner on the Recommendations page was removed; the synthetic-data disclaimer remains at the bottom of the page and in downloads.

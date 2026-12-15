@@ -256,6 +256,7 @@ def _side_panel(bundle, step: int = 1) -> None:
                         f'<span class="cc-sr">{" (current step)" if i == step else ""}</span></li>' for i, name in enumerate(STEPS, start=1))
         st.html(f'<ol class="cc-journey" aria-label="Your steps">{items}</ol>')
         st.html(f'<span class="cc-badge">Educational prototype · {html.escape(UI.provenance_label(bundle))}</span>')
+        st.caption("Your answers are kept only in this browser, never on a server. Reset profile removes them.")
 
 
 def render() -> None:
