@@ -102,10 +102,28 @@ def hero(title: str, subtitle: str, cta: tuple[str, str] | None = None) -> None:
             st.button(cta[0], type="primary", key="hero_cta", on_click=_nav.go, args=(cta[1],))
 
 
+def match_strength(score: float) -> str:
+    """Plain-language band for a model score; a relative ranking aid, not a chance of success."""
+    return "Strong match" if score >= 0.6 else ("Moderate match" if score >= 0.25 else "Weak match")
+
+
+SCOPE_POINTS = [
+    "Only 10 career fields are covered. Medicine, law, architecture, psychology, teaching and many others are not included, so a profile is always matched to one of these ten.",
+    "Work style and work environment are collected for your reference but do not influence the model's labels (the synthetic generator does not use them). The other 13 inputs do.",
+    "Scores are uncalibrated model scores learned from synthetic data. They rank the ten fields against each other; they are not a chance of success.",
+]
+
+
+def scope_notice(expanded: bool = False) -> None:
+    with st.expander("What this tool covers and what it does not", expanded=expanded):
+        for t in SCOPE_POINTS:
+            st.write(f"- {t}")
+
+
 def score_ring(score: float) -> None:
     """Circular model-score badge (static HTML; the score is a number, not a probability of success)."""
     pct = max(0.0, min(1.0, score)) * 100
     label = "&lt;1%" if 0 < pct < 1 else f"{pct:.0f}%"
     st.html(f'<div class="cc-ring-wrap"><div class="cc-ring" role="img" aria-label="Model score {pct:.1f} percent" '
             f'style="background:conic-gradient(#5853F8 {pct * 3.6:.1f}deg,#E5E7EB 0)"><span>{label}</span></div>'
-            f'<div class="cc-ring-label">Model score<br>(uncalibrated)</div></div>')
+            f'<div class="cc-ring-label">Model score<br>(uncalibrated)<br><b>{match_strength(score)}</b></div></div>')

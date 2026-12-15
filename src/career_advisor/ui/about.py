@@ -33,6 +33,12 @@ def _dataset(bundle) -> None:
         st.write(f"**Source:** {p.get('source_url_or_collection_method', 'unknown')}  \n**Population:** {p.get('population', 'unknown')}  \n"
                  f"**What the labels mean:** {p.get('label_meaning', 'unknown')}  \n**Limitations:** {p.get('limitations', 'unknown')}")
         st.caption("These statements come from the provenance file supplied with the data. They do not by themselves validate the advice.")
+    with st.container(border=True):
+        st.subheader("How to read the accuracy figure")
+        st.write("The held-out accuracy is high because the synthetic labels follow clear scoring rules with low random noise, so the task is relatively easy. "
+                 "An earlier version with more noise scored about 62%. In development checks, adding more label noise lowered accuracy to roughly 65% and then 42%, "
+                 "and labels shuffled at random scored about chance. The figure shows how well the model recovers the generator's rules, not how well it would advise real students.")
+    UI.scope_notice()
     c = st.columns(4)
     c[0].metric("Source", m["dataset_source"].capitalize())
     c[1].metric("Records after cleaning", m["cleaning_audit"]["rows_clean"])

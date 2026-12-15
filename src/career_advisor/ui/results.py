@@ -106,7 +106,9 @@ def render() -> None:
     recs = res["recommendations"]
     if recs[0]["model_score"] - recs[1]["model_score"] < SIMILAR_GAP:
         st.info("Several fields have similar scores. Explore more than one option.")
-    st.caption("Model scores rank categories in the training data. They are not probabilities of career success, and they need not add up to 100%.")
+    st.caption("Model scores rank categories in the training data. They are not probabilities of career success, and they need not add up to 100%. "
+               "A high score means the model strongly favours that field for this profile, not that you will succeed in it.")
+    UI.scope_notice()
     _card(recs[0], LABELS[0], True, "explore_1")
     cols = st.columns(2)
     for col, rec, lab, k in zip(cols, recs[1:], LABELS[1:], ("explore_2", "explore_3")):

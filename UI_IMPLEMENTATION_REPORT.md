@@ -83,3 +83,9 @@ New: `ui/theme.py`, `ui/components.py`, `ui/nav.py`, `ui/assessment.py`, `ui/res
 - Recommendation cards show a "Job requirements" row: each core skill carries the student's own level (n/5), coloured green (4+), amber (3) or grey (below 3), so the chips differ per student instead of repeating catalog text.
 - When several interests/activities were chosen, each card also shows "Main choices only: x%" (`main_choice_score` in the result), explaining why the blended score is lower.
 - The top "Educational demo ... run id" banner on the Recommendations page was removed; the synthetic-data disclaimer remains at the bottom of the page and in downloads.
+
+## Revision 11: scope and score honesty (no model change)
+- New expander "What this tool covers and what it does not" (assessment side panel, Recommendations, About): only 10 careers are covered; work style and environment do not influence labels; scores are uncalibrated.
+- Score ring shows a plain-language band (Strong >= 60%, Moderate >= 25%, Weak) and the Recommendations caption says a high score is not a chance of success.
+- About page explains the 87% figure: easier synthetic task, earlier 62% result, and noise-stress results (about 65% and 42%; shuffled labels at chance).
+- The model, data and generator are unchanged; calibration and a generator role for work style/environment remain open.
