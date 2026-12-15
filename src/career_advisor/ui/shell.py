@@ -8,6 +8,7 @@ PAGE_DEFS = [("home", home.render, "Dashboard"), ("assessment", assessment.rende
              ("explore", explorer.render, "Explore careers"), ("performance", performance.render, "Model performance"), ("about", about.render, "About project")]
 
 
+# EXPLAIN: App shell: sets up navigation, sidebar, top bar and restores/saves the browser copy of the profile.
 def run(start: str = "home") -> None:
     theme.inject_css()
     nav.init_state()

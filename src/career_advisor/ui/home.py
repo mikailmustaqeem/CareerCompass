@@ -12,6 +12,7 @@ from . import components as UI
 from . import nav
 
 
+# EXPLAIN: Numbers for the four dashboard tiles.
 def _stats(draft: dict, res: dict | None) -> list[tuple[str, str, str, str, str]]:
     cats = S.categorical_columns()
     chosen = sum(1 for f in cats if draft.get(f))
@@ -30,6 +31,7 @@ def _stats(draft: dict, res: dict | None) -> list[tuple[str, str, str, str, str]
             ("nx", "cc-i4", "Top match", top, topn)]
 
 
+# EXPLAIN: Draw the dashboard tiles.
 def _stat_row(draft: dict, res: dict | None) -> None:
     cards = "".join(f'<div class="cc-stat"><div class="ico {c}"><span class="ic-{i}"></span></div><div><div class="l">{l}</div>'
                     f'<div class="v" style="{"font-size:19px" if len(v) > 10 else ""}">{html.escape(v)}</div><div class="n m">{html.escape(n)}</div></div></div>'
@@ -37,10 +39,12 @@ def _stat_row(draft: dict, res: dict | None) -> None:
     st.html(f'<div class="cc-stats">{cards}</div>')
 
 
+# EXPLAIN: Format a score as a percentage, '<1%' when tiny.
 def _fmt(pct: float) -> str:
     return "<1%" if 0 < pct < 1 else f"{pct:.0f}%"
 
 
+# EXPLAIN: Ranked table of all ten careers with model scores.
 def _chart(res: dict | None) -> None:
     with st.container(border=True):
         st.html('<p class="cc-panelhead">How the ten fields scored</p><p class="cc-panelsub">Ranked from highest to lowest model score for your submitted profile. '
@@ -58,6 +62,7 @@ def _chart(res: dict | None) -> None:
             st.html('<p class="cc-panelsub" style="margin-top:10px">The demo model is very decisive because it was trained on synthetic data, so one field often takes nearly all the score.</p>')
 
 
+# EXPLAIN: Next-step panel: 'Build your profile', 'Update your suggestions' or 'Explore <top career>', depending on whether a result exists and is current.
 def _coach(draft: dict, res: dict | None) -> None:
     with st.container(key="coach"):
         st.html('<div class="cc-coach-eyebrow">YOUR NEXT STEP</div>')
@@ -78,6 +83,7 @@ def _coach(draft: dict, res: dict | None) -> None:
         st.button(label, key="coach_cta", icon=":material/arrow_forward:", on_click=nav.go, args=(dest,))
 
 
+# EXPLAIN: Top suggestions cards for the dashboard.
 def _recommended(res: dict | None) -> None:
     with st.container(border=True):
         st.html('<p class="cc-panelhead">Recommended for you</p><p class="cc-panelsub">The three highest model scores from your submitted profile.</p>')
@@ -96,6 +102,7 @@ def _recommended(res: dict | None) -> None:
                       on_click=lambda n=name: (st.session_state.__setitem__("ca_selected_career", n), nav.go("explore")))
 
 
+# EXPLAIN: Panel listing your top five self-rated skills (from the submitted profile).
 def _skills(draft: dict, res: dict | None) -> None:
     with st.container(border=True):
         st.html('<p class="cc-panelhead">Your skill ratings</p><p class="cc-panelsub">Self-ratings from 1 to 5, highest first.</p>')
@@ -108,6 +115,7 @@ def _skills(draft: dict, res: dict | None) -> None:
         st.html(rows + '<p class="cc-panelsub" style="margin-top:8px">These are your own ratings, not measured talents.</p>')
 
 
+# EXPLAIN: Draw the Dashboard page.
 def render() -> None:
     bundle, _ = nav.get_bundle()
     res = st.session_state.get("ca_result")

@@ -31,6 +31,7 @@ DISCLAIMER_SYNTHETIC = ("Synthetic demonstration data: the model learned manuall
                         "not validated career suitability.")
 
 
+# EXPLAIN: Convert numpy values to plain Python so results can be written as JSON.
 def _jsonable(obj):
     if isinstance(obj, dict):
         return {str(k): _jsonable(v) for k, v in obj.items()}
@@ -43,10 +44,12 @@ def _jsonable(obj):
     return obj
 
 
+# EXPLAIN: Write a metrics/metadata dictionary to a JSON file.
 def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(_jsonable(payload), indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+# EXPLAIN: Copy a finished file into place atomically so the app never sees a half-written model.
 def _publish(src: Path, dst: Path) -> None:
     """Copy via a temp file in the destination folder, then atomically replace."""
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -55,6 +58,7 @@ def _publish(src: Path, dst: Path) -> None:
     os.replace(tmp, dst)
 
 
+# EXPLAIN: Collect where the data came from (synthetic or real, with required details for real data).
 def _load_provenance(source: str, input_path: Path, provenance_path: Path | None) -> dict:
     if source == "synthetic":
         manifest = input_path.with_name("generation_manifest.json")
@@ -69,6 +73,7 @@ def _load_provenance(source: str, input_path: Path, provenance_path: Path | None
     return {"source": "real", **prov}
 
 
+# EXPLAIN: Tune one model with 5-fold cross-validation (macro-F1) and refit it on the full training split.
 def run_cv(model_name: str, X, y, cv) -> tuple[object, dict]:
     """Tune (or just cross-validate, for the baseline) and refit on the full training partition."""
     pipe = P.build_pipeline(model_name)
@@ -87,6 +92,7 @@ def run_cv(model_name: str, X, y, cv) -> tuple[object, dict]:
     }
 
 
+# EXPLAIN: The whole training run: clean data, 80/20 split, compare 4 models plus a dummy baseline, pick the winner by CV, test once on holdout, save model, metrics and charts.
 def train_and_evaluate(input_path: Path, source: str = "synthetic", seed: int = 42, provenance_path: Path | None = None,
                        root: Path | None = None, verbose: bool = True) -> dict:
     """Run the whole workflow and publish validated artifacts under `root` (default: repo root)."""
@@ -240,6 +246,7 @@ def train_and_evaluate(input_path: Path, source: str = "synthetic", seed: int = 
             "holdout": {m: {k: v for k, v in h.items() if k != "per_class"} for m, h in holdout.items()}, "metrics_path": str(root / "reports" / "metrics.json")}
 
 
+# EXPLAIN: Command-line entry point: python -m career_advisor.train --input ... --source synthetic --seed 42
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, default=S.ROOT / "data" / "raw" / "students.csv")

@@ -32,6 +32,7 @@ export default function (component) {
 _component = None
 
 
+# EXPLAIN: Run the small browser script that reads/writes localStorage.
 def _mount(**data):
     global _component
     if _component is None:
@@ -39,6 +40,7 @@ def _mount(**data):
     return _component(data=data, key=f"cc_store_{'_'.join(sorted(data))}", on_loaded_change=lambda: None)
 
 
+# EXPLAIN: Re-validate saved data from the browser (untrusted) and reject anything odd.
 def _valid_draft(raw: object) -> dict | None:
     """Return a clean draft from stored JSON, or None if anything looks wrong."""
     if not isinstance(raw, dict):
@@ -62,6 +64,7 @@ def _valid_draft(raw: object) -> dict | None:
     return draft
 
 
+# EXPLAIN: Load the saved profile from the browser once per session.
 def restore() -> None:
     """Once per browser session: ask the browser for a saved profile and load it."""
     if st.session_state.get("ca_restored"):
@@ -93,6 +96,7 @@ def restore() -> None:
     st.rerun()
 
 
+# EXPLAIN: Write the current profile to the browser when it changes.
 def save() -> None:
     """Write the current draft to the browser when it changed (or remove it when the profile is back to the default)."""
     if not st.session_state.get("ca_restored"):

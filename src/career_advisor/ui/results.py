@@ -16,16 +16,19 @@ SIMILAR_GAP = 0.10
 LABELS = ["First suggestion", "Another field to explore", "Another field to explore"]
 
 
+# EXPLAIN: Format a score as a percentage.
 def _pct(v: float) -> str:
     p = v * 100
     return "<1%" if 0 < p < 1 else f"{p:.0f}%"
 
 
+# EXPLAIN: Open a career in the Explore page.
 def _explore(career: str) -> None:
     st.session_state["ca_selected_career"] = career
     nav.go("explore")
 
 
+# EXPLAIN: Summary of the submitted profile, with main and extra choices.
 def _summary(res: dict) -> None:
     p = res["input_profile"]
     skills = sorted(S.skill_columns(), key=lambda f: (-p[f], f))
@@ -40,6 +43,7 @@ def _summary(res: dict) -> None:
         st.caption("Summaries use what you entered. They are not measured talents.")
 
 
+# EXPLAIN: One recommendation card: score ring, job requirements and learning ideas.
 def _card(rec: dict, label: str, featured: bool, key: str) -> None:
     with st.container(border=True):
         head, ring = st.columns([3, 1.2], vertical_alignment="center")
@@ -74,6 +78,7 @@ def _card(rec: dict, label: str, featured: bool, key: str) -> None:
         st.button("Explore this career", key=key, on_click=_explore, args=(rec["career"],), icon=":material/arrow_forward:")
 
 
+# EXPLAIN: Expander with all ten scores.
 def _all_scores(res: dict) -> None:
     df = pd.DataFrame({"Career": list(res["all_scores"]), "Model score (%)": [v * 100 for v in res["all_scores"].values()]})
     chart = alt.Chart(df).mark_bar(color="#5853F8").encode(
@@ -84,6 +89,7 @@ def _all_scores(res: dict) -> None:
     st.dataframe(df, hide_index=True, width="stretch")
 
 
+# EXPLAIN: Draw the Recommendations page.
 def render() -> None:
     bundle, error = nav.get_bundle()
     res = st.session_state.get("ca_result")

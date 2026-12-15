@@ -10,24 +10,29 @@ from . import components as UI
 ALL = "All interest areas"
 
 
+# EXPLAIN: Keep search/filter widget state alive when the user switches pages.
 def _keep(key: str, default) -> None:
     """Keep widget state alive across page switches."""
     st.session_state[key] = st.session_state.get(key, default)
 
 
+# EXPLAIN: Reset the search box and interest filter.
 def _clear() -> None:
     st.session_state["ex_q"] = ""
     st.session_state["ex_interest"] = ALL
 
 
+# EXPLAIN: Remember which career card was opened.
 def _select(name: str | None) -> None:
     st.session_state["ca_selected_career"] = name
 
 
+# EXPLAIN: Pick the icon for a career.
 def _icon(entry: dict) -> str:
     return f":material/{entry.get('icon', 'work')}:"
 
 
+# EXPLAIN: Detail view of one career: description, skills and learning actions.
 def _details(name: str, entry: dict) -> None:
     import html as _h
     with st.container(key="crumbs", horizontal=True, vertical_alignment="center", gap="small"):
@@ -53,6 +58,7 @@ def _details(name: str, entry: dict) -> None:
     st.caption(C.catalog_note())
 
 
+# EXPLAIN: Draw the Explore careers page: filters, equal-height cards and detail view.
 def render() -> None:
     catalog = C.load_catalog()
     sel = st.session_state.get("ca_selected_career")
@@ -67,6 +73,7 @@ def render() -> None:
     q = c1.text_input("Search by title or skill", key="ex_q", placeholder="e.g. design, analytical")
     area = c2.selectbox("Interest area", [ALL] + interests, key="ex_interest")
     needle = q.strip().lower()
+    # EXPLAIN: Does a career match the search and filter text?
     def matches(n: str, e: dict) -> bool:
         hay = " ".join([n, e["description"]] + [UI.display_label(f) for f in e["core_skills"]]).lower()
         return (not needle or needle in hay) and (area == ALL or e["interest_area"] == area)

@@ -24,10 +24,12 @@ SYNTHETIC_NOTE = "Synthetic demonstration data: the model learned manually chose
 RESPONSE_SCHEMA_VERSION = "1.0"
 
 
+# EXPLAIN: Raised when model files are missing or incompatible; its message is shown to the user.
 class ArtifactError(RuntimeError):
     """Missing, corrupt or incompatible model artifacts (message is user-facing)."""
 
 
+# EXPLAIN: Everything the app needs from a training run: the saved pipeline, metadata, metrics and report paths.
 @dataclass(frozen=True)
 class ModelBundle:
     model: object
@@ -35,21 +37,25 @@ class ModelBundle:
     metrics: dict
     classes: list[str]
 
+    # EXPLAIN: Id of the training run that produced this model.
     @property
     def run_id(self) -> str:
         return self.metadata["run_id"]
 
+    # EXPLAIN: Whether the training data was synthetic or real.
     @property
     def source(self) -> str:
         return self.metadata["dataset_source"]
 
 
+# EXPLAIN: Cheap cache key that changes whenever a new model is published, so Streamlit reloads it.
 def artifact_fingerprint(model_dir: Path) -> str:
     """Cheap cache key: changes whenever a new training run is published."""
     meta = Path(model_dir) / "model_metadata.json"
     return f"{meta.stat().st_mtime_ns}-{meta.stat().st_size}" if meta.exists() else "missing"
 
 
+# EXPLAIN: Load and verify the saved pipeline and metrics (schema fingerprint, versions). Never retrains.
 def load_artifacts(model_dir: Path | None = None, reports_dir: Path | None = None) -> ModelBundle:
     model_dir = Path(model_dir) if model_dir else S.ROOT / "models"
     reports_dir = Path(reports_dir) if reports_dir else S.ROOT / "reports"
@@ -87,10 +93,12 @@ MULTI_FIELDS = ("interest_area", "preferred_activity")  # may hold several value
 MAIN_WEIGHT = 0.7  # share of a multi-choice field given to the main choice; extras split the remaining 0.3
 
 
+# EXPLAIN: Weights for multi-select choices: main choice 0.7, extras share the remaining 0.3.
 def _weights(n: int) -> list[float]:
     return [1.0] if n == 1 else [MAIN_WEIGHT] + [(1 - MAIN_WEIGHT) / (n - 1)] * (n - 1)
 
 
+# EXPLAIN: Expand multiple interests/activities into every pairing, each with its weight (single choices give one pairing).
 def _combinations(profile: dict) -> tuple[list[dict], np.ndarray]:
     """Expand list-valued categorical fields into every pairing with a weight (single-valued profiles give one pairing, weight 1)."""
     options, weights = {}, {}
@@ -105,6 +113,7 @@ def _combinations(profile: dict) -> tuple[list[dict], np.ndarray]:
     return combos, w / w.sum()
 
 
+# EXPLAIN: Core prediction: validate the profile, score all 10 careers with the saved pipeline, combine pairings by weight, return the top 3 with context.
 def recommend(profile: dict, bundle: ModelBundle) -> dict:
     """Validate a raw profile, score all ten classes with the saved pipeline, return top three.
 

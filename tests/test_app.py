@@ -118,3 +118,4 @@ def test_all_pages_render():
     for page in ("suggestions", "explore", "performance", "about"):
         at = _app(page)
         assert not at.exception, page
+

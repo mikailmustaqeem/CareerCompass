@@ -31,10 +31,12 @@ SAMPLES = {
 LEVELS = "1 Starting out · 2 Basic · 3 Developing · 4 Confident · 5 Strong"
 
 
+# EXPLAIN: Name of the widget key for a field (draft values are kept separately).
 def wk(field: str) -> str:
     return f"w_{field}"
 
 
+# EXPLAIN: Friendly error text for a field that failed validation (differs for choices, scores and skills).
 def _message(field: str) -> str:
     if field in MULTI:
         return f"Choose at least one option for {S.field_label(field)}."
@@ -45,6 +47,7 @@ def _message(field: str) -> str:
     return f"Choose an option for {S.field_label(field)}."
 
 
+# EXPLAIN: Read this step's widgets into clean values; returns values and per-field errors.
 def _collect(step: int) -> tuple[dict, dict]:
     vals, errors = {}, {}
     for f in STEP_FIELDS[step]:
@@ -65,6 +68,7 @@ def _collect(step: int) -> tuple[dict, dict]:
 
 
 # ----- callbacks (run before the next render, so widget state may be changed here) -----
+# EXPLAIN: Save the step and move to the next one (only if valid).
 def _forward(step: int) -> None:
     vals, errors = _collect(step)
     st.session_state["ca_draft"].update(vals)
@@ -75,6 +79,7 @@ def _forward(step: int) -> None:
         st.session_state["ca_submit_pending"] = True
 
 
+# EXPLAIN: Save the step and go back without validating.
 def _back(step: int) -> None:
     vals, _ = _collect(step)
     st.session_state["ca_draft"].update(vals)
@@ -82,12 +87,14 @@ def _back(step: int) -> None:
     st.session_state["ca_step"] = max(1, step - 1)
 
 
+# EXPLAIN: Forget widget state so fields reload from the draft.
 def _clear_widgets() -> None:
     for f in S.feature_columns():
         st.session_state.pop(wk(f), None)
         st.session_state.pop(wk(f) + "_x", None)
 
 
+# EXPLAIN: Fill the whole form from a built-in sample profile.
 def _load_sample(sample: dict) -> None:
     st.session_state["ca_draft"] = {k: ([v] if k in MULTI else v) for k, v in sample.items()}
     st.session_state["ca_errors"] = {}
@@ -95,10 +102,12 @@ def _load_sample(sample: dict) -> None:
     _clear_widgets()
 
 
+# EXPLAIN: True when the draft differs from the empty default.
 def _has_data() -> bool:
     return st.session_state.get("ca_result") is not None or st.session_state["ca_draft"] != nav.default_draft()
 
 
+# EXPLAIN: Wipe the draft, result and widgets (the saved browser copy is removed too).
 def _do_reset() -> None:
     st.session_state["ca_draft"] = nav.default_draft()
     st.session_state["ca_errors"] = {}
@@ -109,6 +118,7 @@ def _do_reset() -> None:
     _clear_widgets()
 
 
+# EXPLAIN: Show the reset confirmation.
 def _ask_reset() -> None:
     if _has_data():
         st.session_state["ca_confirm_reset"] = True
@@ -116,27 +126,32 @@ def _ask_reset() -> None:
         _do_reset()
 
 
+# EXPLAIN: Dismiss the reset confirmation.
 def _cancel_reset() -> None:
     st.session_state["ca_confirm_reset"] = False
 
 
 # ----- rendering -----
+# EXPLAIN: Header text such as 'Step 2 of 3'.
 def _step_label(current: int) -> None:
     st.html(f'<p class="cc-eyebrow-step">STEP {current} OF {len(STEPS)} · {STEPS[current - 1].upper()}</p>')
 
 
+# EXPLAIN: Show the error message under one field.
 def _field_error(field: str) -> None:
     msg = st.session_state["ca_errors"].get(field)
     if msg:
         st.html(f'<div class="cc-err" role="alert">{msg}</div>')
 
 
+# EXPLAIN: Show all errors at the top of a step.
 def _error_summary() -> None:
     errs = st.session_state["ca_errors"]
     if errs:
         st.error("Please fix the highlighted fields:\n\n" + "\n".join(f"- {m}" for m in errs.values()))
 
 
+# EXPLAIN: Put draft values into widgets before they are drawn.
 def _seed(fields: list[str]) -> None:
     draft = st.session_state["ca_draft"]
     for f in fields:
@@ -149,6 +164,7 @@ def _seed(fields: list[str]) -> None:
         st.session_state.setdefault(wk(f), v)
 
 
+# EXPLAIN: Back / Continue buttons for a step.
 def _nav_buttons(step: int, label: str) -> None:
     c1, _, c3 = st.columns([1, 2, 2])
     if step > 1:
@@ -156,6 +172,7 @@ def _nav_buttons(step: int, label: str) -> None:
     c3.form_submit_button(label + "  →", type="primary", on_click=_forward, args=(step,), disabled=st.session_state["ca_submit_pending"])
 
 
+# EXPLAIN: Step 1: the three subject scores.
 def _step1(schema: dict) -> None:
     _seed(STEP_FIELDS[1])
     with st.form("assess_step1"):
@@ -180,6 +197,7 @@ def _step1(schema: dict) -> None:
             st.write(f"That is **{pct:.0f}%**. Type it into the matching subject above.")
 
 
+# EXPLAIN: Step 2: the self-rated skills.
 def _step2(schema: dict) -> None:
     _seed(STEP_FIELDS[2])
     with st.form("assess_step2"):
@@ -196,6 +214,7 @@ def _step2(schema: dict) -> None:
         _nav_buttons(2, "Continue")
 
 
+# EXPLAIN: Step 3: interests, activity, work style and environment (multi-select for interest and activity).
 def _step3(schema: dict, bundle) -> None:
     _seed(STEP_FIELDS[3])
     with st.form("assess_step3"):
@@ -227,6 +246,7 @@ def _step3(schema: dict, bundle) -> None:
         st.error(st.session_state["ca_submit_error"])
 
 
+# EXPLAIN: Final submit: validate everything, call recommend() and store the result.
 def _run_inference(bundle) -> None:
     st.session_state["ca_submit_error"] = None
     with st.spinner("Finding fields to explore…"):
@@ -245,6 +265,7 @@ def _run_inference(bundle) -> None:
     nav.go("suggestions")
 
 
+# EXPLAIN: Right-hand panel: what happens next, progress, scope notice and privacy note.
 def _side_panel(bundle, step: int = 1) -> None:
     import html
     with st.container(key="sidepanel"):
@@ -260,6 +281,7 @@ def _side_panel(bundle, step: int = 1) -> None:
         st.caption("Your answers are kept only in this browser, never on a server. Reset profile removes them.")
 
 
+# EXPLAIN: Draw the assessment page for the current step.
 def render() -> None:
     bundle, error = nav.get_bundle()
     UI.hero("Find a direction that feels right.", "Start with your subjects, skills and interests.")

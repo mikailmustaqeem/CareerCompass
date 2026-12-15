@@ -276,6 +276,7 @@ html,body,.stApp,.stApp *:not([data-testid="stIconMaterial"]):not([translate="no
 """
 
 
+# EXPLAIN: Inject the whole purple dashboard stylesheet (colours, fonts, layout, animations).
 def inject_css() -> None:
     css = _CSS
     for k, v in TOKENS.items():

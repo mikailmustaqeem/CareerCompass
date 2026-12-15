@@ -19,10 +19,12 @@ GENERATOR_VERSION = "1.0"
 BATCH = 2000
 
 
+# EXPLAIN: Read config/generator.json (career weights, bonuses, noise level).
 def load_generator_config() -> dict:
     return json.loads((S.CONFIG_DIR / "generator.json").read_text(encoding="utf-8"))
 
 
+# EXPLAIN: Sample random student profiles, then label each with the career that has the highest noisy score. Inputs never depend on the label.
 def _candidates(rng: np.random.Generator, n: int, cfg: dict) -> pd.DataFrame:
     """Sample n candidate profiles and assign the argmax noisy career. Features never depend on the label."""
     schema = S.load_schema()
@@ -61,6 +63,7 @@ def _candidates(rng: np.random.Generator, n: int, cfg: dict) -> pd.DataFrame:
     return frame
 
 
+# EXPLAIN: Build the full synthetic dataset (balanced classes, ~1% blanked cells) and return it with its metadata.
 def generate(rows: int = 3000, seed: int = 42) -> tuple[pd.DataFrame, dict]:
     cfg = load_generator_config()
     careers = S.career_names()
@@ -96,6 +99,7 @@ def generate(rows: int = 3000, seed: int = 42) -> tuple[pd.DataFrame, dict]:
     return frame, info
 
 
+# EXPLAIN: Command-line entry point: python -m career_advisor.generate_data --rows 3000 --seed 42 --output ...
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--rows", type=int, default=3000)

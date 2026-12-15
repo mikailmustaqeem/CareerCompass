@@ -11,12 +11,14 @@ from . import nav
 ORDER = ["Decision Tree", "Random Forest", "KNN", "Logistic Regression", "Dummy baseline"]
 
 
+# EXPLAIN: Format a metric as a percentage or number.
 def _fmt(v, pct: bool = True) -> str:
     if v is None:
         return "Unavailable"
     return f"{v * 100:.1f}%" if pct else f"{v:.3f}"
 
 
+# EXPLAIN: One headline metric tile.
 def _metric_card(col, label: str, value: str, caption: str) -> None:
     with col, st.container(border=True):
         st.caption(label)
@@ -24,6 +26,7 @@ def _metric_card(col, label: str, value: str, caption: str) -> None:
         st.caption(caption)
 
 
+# EXPLAIN: Headline results: accuracy, macro-F1, top-3 and the baseline.
 def _overview(m: dict) -> None:
     win = m["winner"]
     h = m["holdout"].get(win, {})
@@ -62,6 +65,7 @@ def _overview(m: dict) -> None:
     st.caption("Rows are in a fixed order. The winner was chosen on cross-validation only; holdout columns are descriptive.")
 
 
+# EXPLAIN: Which careers the model mixes up (confusion matrix).
 def _errors(m: dict) -> None:
     cm = m["confusion_matrix"]
     labels = cm["labels"]
@@ -88,6 +92,7 @@ def _errors(m: dict) -> None:
     st.dataframe(pc.round(3), hide_index=True, width="stretch")
 
 
+# EXPLAIN: Method details: models compared and settings.
 def _details(m: dict, bundle) -> None:
     a, s = m["cleaning_audit"], m["split"]
     st.header("Data and run details")
@@ -109,6 +114,7 @@ def _details(m: dict, bundle) -> None:
                  "dataset_sha256": m["dataset_sha256"], "package_versions": bundle.metadata["package_versions"], "trained_at": m["trained_at"]})
 
 
+# EXPLAIN: Draw the Model performance page (not linked in the app; opens directly at /performance).
 def render() -> None:
     bundle, error = nav.get_bundle()
     UI.header(None, "How the models were evaluated",

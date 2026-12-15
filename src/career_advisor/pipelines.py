@@ -20,8 +20,10 @@ CANDIDATES = [DECISION_TREE, RANDOM_FOREST, KNN, LOGREG]  # order = tie-break pr
 ALL_MODELS = CANDIDATES + [DUMMY]
 
 
+# EXPLAIN: Build preprocessing (imputers, one-hot encoder, optional scaler). Fitted only on training folds so nothing leaks from test data.
 def build_preprocessor(scale: bool) -> ColumnTransformer:
     """All fitted transforms live here, so they are fitted only on training folds."""
+    # EXPLAIN: Numeric branch: fill missing values, then optionally scale.
     def numeric_steps(strategy: str) -> Pipeline:
         steps = [("impute", SimpleImputer(strategy=strategy))]
         if scale:
@@ -40,6 +42,7 @@ def build_preprocessor(scale: bool) -> ColumnTransformer:
     ])
 
 
+# EXPLAIN: Combine the preprocessor with one classifier into a single pipeline (this whole object is what gets saved).
 def build_pipeline(model_name: str) -> Pipeline:
     if model_name == DECISION_TREE:
         clf, scale = DecisionTreeClassifier(random_state=SEED), False
@@ -56,6 +59,7 @@ def build_pipeline(model_name: str) -> Pipeline:
     return Pipeline([("prep", build_preprocessor(scale)), ("clf", clf)])
 
 
+# EXPLAIN: Hyper-parameter options GridSearchCV tries for each model.
 def parameter_grid(model_name: str) -> dict:
     grids = {
         DECISION_TREE: {"clf__max_depth": [5, 10, None], "clf__min_samples_leaf": [2, 5]},
@@ -69,6 +73,7 @@ def parameter_grid(model_name: str) -> dict:
     return grids[model_name]
 
 
+# EXPLAIN: Choose the best model from cross-validation macro-F1 only, never from test results.
 def select_winner(cv_means: dict[str, float], tolerance: float = 0.005) -> tuple[str, str]:
     """Pick the winner from CV macro-F1 means only (never holdout values).
 

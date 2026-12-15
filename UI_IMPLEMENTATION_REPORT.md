@@ -89,3 +89,6 @@ New: `ui/theme.py`, `ui/components.py`, `ui/nav.py`, `ui/assessment.py`, `ui/res
 - Score ring shows a plain-language band (Strong >= 60%, Moderate >= 25%, Weak) and the Recommendations caption says a high score is not a chance of success.
 - About page explains the 87% figure: easier synthetic task, earlier 62% result, and noise-stress results (about 65% and 42%; shuffled labels at chance).
 - The model, data and generator are unchanged; calibration and a generator role for work style/environment remain open.
+
+## Revision 12: unlinked Model performance page
+- The Model performance page is not in the sidebar and has no button; it opens directly at `/performance` (no password). Anyone who knows the address can open it. It shows only synthetic-run metrics.

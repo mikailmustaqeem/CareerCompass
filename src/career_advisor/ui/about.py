@@ -18,6 +18,7 @@ TEAM = [("Data preparation", "Synthetic data generator, schema, cleaning and the
         ("Evaluation & documentation", "Evaluation, tests, the project report and the presentation.")]
 
 
+# EXPLAIN: About-page section: data source, size, accuracy caveat and scope notice.
 def _dataset(bundle) -> None:
     st.header("Dataset and scope")
     if bundle is None:
@@ -46,6 +47,7 @@ def _dataset(bundle) -> None:
     c[3].metric("Run date", m["trained_at"][:10])
 
 
+# EXPLAIN: Draw the About page: purpose, how it works, dataset, models and limitations.
 def render() -> None:
     bundle, _ = nav.get_bundle()
     UI.header(None, "A clearer starting point for career exploration.")
@@ -82,7 +84,6 @@ def render() -> None:
             st.subheader(n)
             st.write(t)
     st.write("Models are compared using cross-validation on the training partition. The winner is selected using macro-F1, then evaluated on a separate held-out partition.")
-    st.button("View model performance", on_click=nav.go, args=("performance",))
 
     st.header("What the scores mean")
     st.write("Scores describe the classifier's output across the catalog categories. They are uncalibrated and should not be read as probabilities of success, "

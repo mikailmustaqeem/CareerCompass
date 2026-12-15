@@ -11,6 +11,7 @@ from . import schema as S
 MIN_CLASS_RECORDS = 10
 
 
+# EXPLAIN: Create a stable fingerprint of each row's 15 inputs, used to spot duplicate profiles and leakage.
 def profile_hash(frame: pd.DataFrame) -> pd.Series:
     """Stable hash of each row's fifteen raw feature values."""
     cols = S.feature_columns()
@@ -18,6 +19,7 @@ def profile_hash(frame: pd.DataFrame) -> pd.Series:
     return keys.map(lambda k: hashlib.sha256(k.encode()).hexdigest()[:16])
 
 
+# EXPLAIN: Validate one column cell by cell; blanks become missing values; errors name the row.
 def _clean_column(series: pd.Series, name: str) -> pd.Series:
     """Validate one feature column; blanks become missing. Raises ValueError with row numbers."""
     out: list = []
@@ -32,6 +34,7 @@ def _clean_column(series: pd.Series, name: str) -> pd.Series:
     return pd.Series(out, index=series.index, name=name, dtype=object if name in S.categorical_columns() else float)
 
 
+# EXPLAIN: Structural cleaning only (no fitted transforms): validate all columns, drop bad rows, and return an audit of what was changed.
 def clean_dataset(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """Structurally clean a raw-valued frame and return (clean_frame, audit)."""
     frame = frame.copy()
